@@ -87,6 +87,8 @@ final class Stakko_Plugin
         add_action('wp_ajax_stakko_add_bundle_to_cart', [$this, 'stakko_add_bundle_to_cart_handler']);
         add_action('wp_ajax_nopriv_stakko_add_bundle_to_cart', [$this, 'stakko_add_bundle_to_cart_handler']);
         add_filter('woocommerce_get_item_data', [$this, 'display_bundle_selections_in_cart'], 10, 2);
+        add_filter('woocommerce_order_item_display_meta_key', [$this, 'legacy_bundle_meta_key'], 10, 2);
+        add_filter('woocommerce_order_item_display_meta_value', [$this, 'bundle_contents_meta_value'], 10, 3);
         add_action('woocommerce_after_cart_item_name', [$this, 'add_single_line_edit_link'], 10, 2);
         add_action('woocommerce_checkout_create_order_line_item', [$this, 'add_selections_to_order_items'], 10, 4);
 

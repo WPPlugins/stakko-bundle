@@ -1447,3 +1447,13 @@ dialog.stakko-desc-modal::backdrop {
     line-height: 1.65;
     color: #334155;
 }
+
+/* Contenuto del bundle a riga unica nel carrello classico: su telefono WooCommerce allinea le celle a destra,
+   l'elenco dei prodotti resta allineato a sinistra */
+@media (max-width: 768px) {
+    .woocommerce table.shop_table_responsive .stakko-bundle-contents,
+    .woocommerce-page table.shop_table_responsive .stakko-bundle-contents {
+        display: block;
+        text-align: left;
+    }
+}

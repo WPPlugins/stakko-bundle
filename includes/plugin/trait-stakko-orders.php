@@ -18,39 +18,53 @@ trait Stakko_Orders
             $item->add_meta_data('_stakko_selections', $values['stakko_bundle_selections'], true);
             // Pezzi di ogni prodotto in UN bundle, fissati al momento dell'ordine (la configurazione può cambiare dopo)
             $item->add_meta_data('_stakko_stock_quantities', self::get_bundle_selection_stock_quantities($values['product_id'] ?? 0, $values['stakko_bundle_selections']), true);
-            $item->add_meta_data(__('Bundle contents', 'stakko-bundle'), '', true);
-            $display_items = [];
-            foreach ($values['stakko_bundle_selections'] as $group_selections) {
-                foreach ($group_selections as $selection) {
-                    $product = wc_get_product($selection['item_id']);
-                    if ($product) {
-                        $unique_key = $selection['item_id'] . json_encode($selection['personalization_data'] ?? []);
-                        if (!isset($display_items[$unique_key])) {
-                            $display_items[$unique_key] = [
-                                'product_name' => $product->get_formatted_name(),
-                                'personalization_data' => $selection['personalization_data'] ?? [],
-                                'extra_units_info' => $selection['extra_units_info'] ?? null,
-                                'quantity' => 0
-                            ];
-                        }
-                        $display_items[$unique_key]['quantity']++;
-                        if (empty($display_items[$unique_key]['extra_units_info']) && !empty($selection['extra_units_info'])) {
-                            $display_items[$unique_key]['extra_units_info'] = $selection['extra_units_info'];
-                        }
-                    }
+            // Una voce "Contenuto del bundle" con un prodotto per riga (ordine, email, account del cliente):
+            // WooCommerce mostra gli a capo come <br>, nelle email di testo restano a capo
+            $rows = [];
+            foreach (self::get_bundle_contents_lines($values['product_id'] ?? 0, $values['stakko_bundle_selections']) as $line) {
+                if ($line['type'] === 'group') {
+                    $rows[] = $line['text'];
+                    continue;
+                }
+                $rows[] = '• ' . $line['text'];
+                /** Dettagli sotto il prodotto nell'ordine (unità extra, personalizzazione), come testo semplice. */
+                foreach ((array) apply_filters('stakko_order_selection_details', [], $line) as $detail) {
+                    $rows[] = '   – ' . $detail;
                 }
             }
-            foreach ($display_items as $display_item) {
-                $display_line = $display_item['product_name'];
-                if ($display_item['quantity'] > 1)
-                    $display_line .= ' &times; ' . $display_item['quantity'];
-                /** Dettagli dopo il nome del prodotto nell'ordine (unità extra, personalizzazione), come testo semplice. */
-                $details = (array) apply_filters('stakko_order_selection_details', [], $display_item);
-                if (!empty($details))
-                    $display_line .= ' | ' . implode(', ', $details);
-                $item->add_meta_data(':>', $display_line, false);
-            }
+            if ($rows)
+                $item->add_meta_data(__('Bundle contents', 'stakko-bundle'), implode("\n", $rows), true);
         }
+    }
+
+
+    /**
+     * Contenuto del bundle nell'ordine: nel negozio e nelle email l'elenco parte sotto l'etichetta, come nel carrello.
+     * Nella pagina dell'ordine in amministrazione no: lì etichetta e valore sono in due colonne.
+     * Lo <span> serve perché wpautop() toglie un <br> che segue subito il <p> di apertura.
+     */
+    public function bundle_contents_meta_value($display_value, $meta, $item)
+    {
+        if (!is_a($item, 'WC_Order_Item_Product') || !isset($meta->key, $meta->value) || $meta->key === ':>' || !is_string($meta->value)
+            || !$item->get_meta('_stakko_selections')) {
+            return $display_value;
+        }
+        // Solo la voce con l'elenco (righe che iniziano con "• ")
+        if (strpos($meta->value, '• ') !== 0 && strpos($meta->value, "\n• ") === false) {
+            return $display_value;
+        }
+        if (is_admin() && !doing_action('woocommerce_email_order_details')) {
+            return $display_value;
+        }
+        // L'a capo dopo <br /> tiene l'elenco sotto l'etichetta anche nelle email di solo testo (i tag si tolgono)
+        return '<span class="stakko-bundle-contents"><br />' . "\n" . $display_value . '</span>';
+    }
+
+
+    /** Ordini creati prima della 1.0.1: le voci del bundle avevano l'etichetta ":>", ora mostrata come "Contenuto del bundle". */
+    public function legacy_bundle_meta_key($display_key, $meta)
+    {
+        return (isset($meta->key) && $meta->key === ':>') ? __('Bundle contents', 'stakko-bundle') : $display_key;
     }
 
 

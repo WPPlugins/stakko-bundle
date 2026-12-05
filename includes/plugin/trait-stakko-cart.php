@@ -106,28 +106,104 @@ trait Stakko_Cart
     }
 
 
+    /**
+     * Contenuto del bundle a riga unica nel carrello (classico e a blocchi) e nel riepilogo del checkout:
+     * una sola voce "Contenuto del bundle" con un prodotto per riga, e i titoli dei gruppi se i gruppi sono più di uno.
+     * Righe separate da <br>, l'unico a capo che il carrello a blocchi lascia (elenchi HTML e CSS non servono).
+     */
     public function display_bundle_selections_in_cart($item_data, $cart_item)
     {
-        if (!empty($cart_item['stakko_bundle_selections'])) {
-            $item_data = array_filter($item_data, function ($data) {
-                return !isset($data['display']) || strpos($data['display'], 'stakko-bundle-item-meta') === false;
-            });
-            $item_data[] = ['key' => __('Bundle contents', 'stakko-bundle'), 'display' => '', 'display_class' => 'stakko-bundle-item-meta'];
-            foreach ($cart_item['stakko_bundle_selections'] as $group_selections) {
-                foreach ($group_selections as $selection) {
-                    $product = wc_get_product($selection['item_id']);
-                    if ($product) {
-                        $product_line = $product->get_formatted_name();
-                        $item_data[] = ['key' => '', 'display' => $product_line, 'display_class' => 'stakko-bundle-item-meta'];
-                        /** Righe in più sotto il prodotto scelto (unità extra, personalizzazione): come elementi di woocommerce_get_item_data. */
-                        foreach ((array) apply_filters('stakko_cart_selection_lines', [], $selection) as $line) {
-                            $item_data[] = $line;
-                        }
-                    }
+        if (empty($cart_item['stakko_bundle_selections'])) {
+            return $item_data;
+        }
+        $rows = [];
+        foreach (self::get_bundle_contents_lines($cart_item['product_id'] ?? 0, $cart_item['stakko_bundle_selections']) as $line) {
+            if ($line['type'] === 'group') {
+                $rows[] = '<strong>' . esc_html($line['text']) . '</strong>';
+                continue;
+            }
+            $rows[] = '&bull; ' . esc_html($line['text']);
+            /** Righe in più sotto il prodotto scelto (unità extra, personalizzazione): elementi come quelli di woocommerce_get_item_data. */
+            foreach ((array) apply_filters('stakko_cart_selection_lines', [], $line['selection']) as $extra) {
+                $text = trim(wp_strip_all_tags((string) ($extra['display'] ?? $extra['value'] ?? '')));
+                $label = trim((string) ($extra['key'] ?? ''));
+                if ($text !== '') {
+                    $rows[] = '<small>&nbsp;&nbsp;&nbsp;' . esc_html($label !== '' ? $label . ': ' . $text : $text) . '</small>';
                 }
             }
         }
+        if ($rows) {
+            // Il <br> iniziale manda l'elenco sotto l'etichetta; dentro uno <span> perché wpautop() del carrello
+            // classico toglie i <br> che seguono subito un tag di blocco come <p>
+            $item_data[] = ['key' => __('Bundle contents', 'stakko-bundle'), 'display' => '<span class="stakko-bundle-contents"><br>' . implode('<br>', $rows) . '</span>'];
+        }
         return $item_data;
+    }
+
+
+    /**
+     * Righe del contenuto di un bundle a riga unica, come si mostrano al cliente (carrello, ordine, email).
+     * Ogni riga: type 'group' (titolo del gruppo, solo se i gruppi con prodotti scelti sono più di uno) o 'item'
+     * (text = nome del prodotto, con "× N" per più pezzi uguali dello stesso gruppo; selection = la scelta,
+     * personalization_data, extra_units_info e quantity per i dettagli aggiunti dalla Pro).
+     */
+    public static function get_bundle_contents_lines($bundle_id, $selections)
+    {
+        $groups = $bundle_id ? self::get_bundle_groups($bundle_id) : [];
+        $by_group = [];
+        foreach ((array) $selections as $group_index => $group_selections) {
+            $items = [];
+            foreach ((array) $group_selections as $selection) {
+                $product = wc_get_product($selection['item_id'] ?? 0);
+                if (!$product) {
+                    continue;
+                }
+                $key = $selection['item_id'] . '|' . wp_json_encode($selection['personalization_data'] ?? []);
+                if (!isset($items[$key])) {
+                    $items[$key] = [
+                        'type' => 'item',
+                        'product_name' => self::selection_product_name($product),
+                        'quantity' => 0,
+                        'selection' => $selection,
+                        'personalization_data' => $selection['personalization_data'] ?? [],
+                        'extra_units_info' => $selection['extra_units_info'] ?? null,
+                    ];
+                }
+                $items[$key]['quantity']++;
+                if (empty($items[$key]['extra_units_info']) && !empty($selection['extra_units_info'])) {
+                    $items[$key]['extra_units_info'] = $selection['extra_units_info'];
+                    $items[$key]['selection'] = $selection;
+                }
+            }
+            if ($items) {
+                $by_group[$group_index] = $items;
+            }
+        }
+        $lines = [];
+        foreach ($by_group as $group_index => $items) {
+            $title = trim((string) ($groups[$group_index]['title'] ?? ''));
+            if (count($by_group) > 1 && $title !== '') {
+                $lines[] = ['type' => 'group', 'text' => $title];
+            }
+            foreach ($items as $item) {
+                $item['text'] = $item['product_name'] . ($item['quantity'] > 1 ? ' × ' . $item['quantity'] : '');
+                $lines[] = $item;
+            }
+        }
+        return $lines;
+    }
+
+
+    /** Nome di un prodotto scelto: per le varianti il nome del prodotto e i valori degli attributi ("T-shirt – M, Rosso"). */
+    private static function selection_product_name(WC_Product $product)
+    {
+        if (!$product->is_type('variation')) {
+            return $product->get_name();
+        }
+        $parent = wc_get_product($product->get_parent_id());
+        $name = $parent ? $parent->get_name() : $product->get_name();
+        $attributes = wc_get_formatted_variation($product, true, false, false);
+        return $attributes !== '' ? $name . ' – ' . $attributes : $name;
     }
 
 

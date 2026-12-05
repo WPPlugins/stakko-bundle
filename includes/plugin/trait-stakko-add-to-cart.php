@@ -202,7 +202,9 @@ trait Stakko_Add_To_Cart
     {
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce verificato da stakko_add_bundle_to_cart_handler()
         $form = [
-            'add-to-cart' => isset($_POST['add-to-cart']) ? absint(wp_unslash($_POST['add-to-cart'])) : 0,
+            // ID del bundle: campo stakko_bundle_id. Non "add-to-cart": WooCommerce lo intercetta in ogni richiesta
+            // (WC_Form_Handler::add_to_cart_action, anche in admin-ajax.php) e lì il bundle viene rifiutato con un avviso
+            'add-to-cart' => isset($_POST['stakko_bundle_id']) ? absint(wp_unslash($_POST['stakko_bundle_id'])) : 0,
             'stakko_update_bundle_id' => isset($_POST['stakko_update_bundle_id']) ? sanitize_key(wp_unslash($_POST['stakko_update_bundle_id'])) : '',
         ];
         foreach (self::BUNDLE_FORM_FIELDS as $field) {

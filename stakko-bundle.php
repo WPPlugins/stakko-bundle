@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Stakko – Product Bundles for WooCommerce
  * Description:       Build configurable product bundles: groups of products customers pick from, with fixed or calculated pricing.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Nero Digitale
  * Author URI:        https://nerodigitale.it
  * Copyright (c) 2025 Gianfranco Greco
@@ -46,7 +46,7 @@ if (defined('STAKKO_PLUGIN_LOADED') || class_exists('Stakko_Settings', false) ||
     return;
 }
 define('STAKKO_PLUGIN_LOADED', true);
-define('STAKKO_VERSION', '1.0.0');
+define('STAKKO_VERSION', '1.0.1');
 define('STAKKO_PLUGIN_FILE', __FILE__);
 // Traduzioni: WordPress le carica da solo (intestazione "Domain Path: /languages"). Se esiste un pacchetto
 // di lingua di WordPress.org per stakko-bundle, usa quello; altrimenti i file in languages/ del plugin.

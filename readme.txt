@@ -4,7 +4,7 @@ Tags: woocommerce, product bundles, bundle, mix and match, build your own box
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,10 +95,17 @@ Deleting the plugin removes its settings. Your bundle products and your orders a
 
 == Changelog ==
 
+= 1.0.1 =
+* Fixed: adding a bundle to the cart also showed the error "To buy …, choose the products on the bundle page", although the bundle was added.
+* Fixed: the bundle contents in the cart, checkout, orders and emails are now a list with one product per line (and the group titles when the bundle has more than one group), without stray colons, slashes or product IDs. On phones the list stays aligned to the left.
+
 = 1.0.0 =
 * First release on WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes a wrong error message when adding a bundle to the cart, and lists the bundle contents one product per line.
 
 = 1.0.0 =
 First release.

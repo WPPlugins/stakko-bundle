@@ -81,7 +81,7 @@ $stakko_form_pricing_data = apply_filters( 'stakko_template_pricing_data', $stak
 </dialog>
 
 <form class="<?php echo esc_attr( $stakko_form_classes ); ?>" style="--stakko-grid-cols: <?php echo esc_attr( $stakko_grid_columns ); ?>;" data-pricing="<?php echo esc_attr( wp_json_encode( $stakko_form_pricing_data ) ); ?>" method="post" enctype="multipart/form-data">
-    <input type="hidden" name="add-to-cart" value="<?php echo esc_attr( $product->get_id() ); ?>">
+    <input type="hidden" name="stakko_bundle_id" value="<?php echo esc_attr( $product->get_id() ); ?>">
     
     <div class="stakko-bundle-layout">
         <div class="stakko-content-col">
