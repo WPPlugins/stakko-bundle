@@ -1,0 +1,629 @@
+/*
+ * asset/admin.css - Versione 2.5
+ * Author: Gianfranco Greco con Codice Sorgente
+ * Copyright (c) 2025 Gianfranco Greco
+ * Licensed under the GNU GPL v2 or later: https://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+:root {
+  --stakko-primary: #3858e9;
+  --stakko-primary-hover: #2941c5;
+  --stakko-secondary: #6c757d;
+  --stakko-success: #46b450;
+  --stakko-danger: #dc3545;
+  --stakko-warning: #ffc107;
+  --stakko-info: #17a2b8;
+  --stakko-light: #f8f9fa;
+  --stakko-dark: #343a40;
+  --stakko-border: #c3c4c7;
+  --stakko-radius: 8px;
+  --stakko-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --stakko-transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   1. STILI GENERALI GRUPPI & CONTENITORI
+   ========================================================================== */
+.bundle-group {
+  border: 1px solid #e0e0e0;
+  margin-bottom: 20px;
+  background: #fff;
+  border-radius: var(--stakko-radius);
+  overflow: visible;
+  /* Necessario per Select2 dropdown */
+  box-shadow: var(--stakko-shadow);
+  transition: var(--stakko-transition);
+}
+
+.bundle-group:hover {
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.bundle-group .group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 1px solid #e0e0e0;
+  position: relative;
+  cursor: pointer;
+  transition: var(--stakko-transition);
+  border-radius: 10px;
+}
+
+.bundle-group .group-header:hover {
+  background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+}
+
+.bundle-group .group-title {
+  margin: 0;
+  padding: 0 15px;
+  flex-grow: 1;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--stakko-dark);
+}
+
+/* Icona Accordion (Triangolino) */
+.bundle-group .group-header::after {
+  content: '▲';
+  position: absolute;
+  right: 70px;
+  /* Lascia spazio al bottone rimuovi */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--stakko-secondary);
+  transition: transform 0.3s ease;
+}
+
+.bundle-group.closed .group-header::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.bundle-group.closed .group-content {
+  display: none;
+}
+
+.sort-handle {
+  cursor: move;
+  color: var(--stakko-secondary);
+  font-size: 20px;
+  padding-right: 15px;
+  transition: var(--stakko-transition);
+}
+
+.sort-handle:hover {
+  color: var(--stakko-primary);
+}
+
+.remove-group {
+  margin-left: auto;
+  color: var(--stakko-danger);
+  border: 1px solid var(--stakko-danger);
+  background: transparent;
+  border-radius: var(--stakko-radius);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--stakko-transition);
+  z-index: 5;
+}
+
+.remove-group:hover {
+  background: var(--stakko-danger);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.group-content {
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   2. INPUT STANDARD & FORM FIELDS
+   ========================================================================== */
+.bundle-group .form-field {
+  margin-bottom: 20px;
+}
+
+.bundle-group .form-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--stakko-dark);
+}
+
+/* Reset stili input WordPress per evitare overflow */
+.bundle-group input[type=text],
+.bundle-group input[type=number],
+.bundle-group select,
+.bundle-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: var(--stakko-radius);
+  box-sizing: border-box;
+  font-size: 14px;
+  transition: var(--stakko-transition);
+  background: #fff;
+  min-height: 40px;
+  color: #333;
+}
+
+.bundle-group input:focus,
+.bundle-group select:focus {
+  border-color: var(--stakko-primary);
+  box-shadow: 0 0 0 3px rgba(56, 88, 233, 0.1);
+  outline: none;
+}
+
+.bundle-group .form-field.half-width {
+  width: 48%;
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 4%;
+}
+
+.bundle-group .form-field.half-width:last-child {
+  margin-right: 0;
+}
+
+.bundle-group input[type="checkbox"],
+.bundle-group input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: sub;
+}
+
+
+.label-aggiungi-prodotti {
+  float: none !important;
+  display: block !important;
+  /* text-align: center; */
+  width: calc(100% - 20px) !important;
+  margin: 0 !important;
+  padding: 10px !important;
+  font-weight: 600 !important;
+  background-color: #fafafa;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.5);
+  border-radius: 8px 8px 0 0;
+}
+
+/* ==========================================================================
+   3. SELECT2 CUSTOMIZATION
+   ========================================================================== */
+.select2-container--default .select2-selection--multiple {
+  border-radius: var(--stakko-radius);
+  min-height: 42px;
+  border: 1px solid #ddd;
+  padding: 5px;
+}
+
+.select2-container--default .select2-selection--multiple:focus {
+  border-color: var(--stakko-primary);
+  box-shadow: 0 0 0 3px rgba(56, 88, 233, 0.1);
+}
+
+.select2-result-product__image {
+  float: left;
+  margin-right: 10px;
+}
+
+.select2-result-product__image img {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.select2-result-product__meta {
+  margin-left: 50px;
+  line-height: 40px;
+}
+
+.select2-result-product__title {
+  color: var(--stakko-dark);
+  font-weight: 600;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  display: none !important;
+}
+
+/* ==========================================================================
+   4. TABELLA CONFIGURAZIONE PRODOTTI (LAYOUT FIX)
+   ========================================================================== */
+.stakko-products-section {
+  border: 1px solid #c3c4c7;
+  border-radius: var(--stakko-radius);
+  background: #fff;
+  margin: 15px 0;
+  overflow: visible;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.stakko-products-section>.select2-container {
+  margin: 15px;
+  width: calc(100% - 30px) !important;
+}
+
+.stakko-product-settings-list {
+  border-top: 1px solid #f0f0f1;
+}
+
+/* RIGA PRODOTTO SINGOLO */
+.stakko-product-setting-row {
+  display: flex;
+  flex-wrap: nowrap;
+  /* Impedisce a capo */
+  align-items: center;
+  /* Allinea verticalmente */
+  padding: 12px 44px 12px 15px;
+  /* Spazio a destra riservato alla X di rimozione (posizionata in assoluto) */
+  position: relative;
+  border-bottom: 1px solid #f0f0f1;
+  background: #fff;
+  gap: 15px;
+}
+
+.stakko-product-setting-row:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.stakko-product-setting-row:last-child {
+  border-bottom: none;
+}
+
+/* Maniglia ordinamento riga prodotto */
+.stakko-row-sort-handle {
+  flex: 0 0 auto;
+  cursor: move;
+  color: var(--stakko-secondary);
+  font-size: 16px;
+  user-select: none;
+}
+
+.stakko-row-sort-handle:hover {
+  color: var(--stakko-primary);
+}
+
+.stakko-row-sort-placeholder {
+  border: 2px dashed var(--stakko-primary);
+  border-radius: 4px;
+  background: rgba(34, 113, 177, 0.06);
+  margin: 4px 0;
+}
+
+.stakko-product-setting-row.ui-sortable-helper {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+/* Thumbnail */
+.stakko-row-thumb {
+  flex: 0 0 45px;
+  /* Fisso */
+}
+
+.stakko-row-thumb img {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  display: block;
+}
+
+/* Nome Prodotto */
+.stakko-row-name {
+  flex: 1 1 0;
+  /* Prende solo lo spazio avanzato: cede per primo, prima dei campi */
+  min-width: 80px;
+  /* Si accorcia (con ...) ma resta leggibile */
+  padding-right: 10px;
+}
+
+.stakko-row-name strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.3;
+  margin-bottom: 2px;
+  color: var(--stakko-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Aggiunge ... */
+}
+
+.stakko-row-name small {
+  font-size: 11px;
+  color: #888;
+}
+
+/* CONTENITORE INPUT (Min, Step, Price) */
+.stakko-row-inputs {
+  flex: 0 1 auto;
+  min-width: 0;
+  /* Se lo spazio non basta i campi si restringono, senza andare a capo */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Forza la visibilità degli elementi in base alla modalità */
+.bundle-group .stakko-row-inputs {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Quando la modalità è 'single' o 'multiple', nascondi completamente Min e Step */
+.bundle-group[data-mode="single"] .stakko-setting-min,
+.bundle-group[data-mode="single"] .stakko-setting-step,
+.bundle-group[data-mode="multiple"] .stakko-setting-min,
+.bundle-group[data-mode="multiple"] .stakko-setting-step {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  position: absolute !important;
+}
+
+/* Quando la modalità è 'quantity' o 'multiple_quantity', mostra tutto */
+.bundle-group[data-mode="quantity"] .stakko-row-inputs,
+.bundle-group[data-mode="multiple_quantity"] .stakko-row-inputs {
+  display: flex;
+}
+
+/* Wrapper Label+Input */
+.stakko-row-inputs label {
+  font-size: 10px !important;
+  text-transform: uppercase;
+  color: var(--stakko-secondary);
+  font-weight: 700 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column;
+  gap: 2px;
+  /* WooCommerce impone alle label di .woocommerce_options_panel width:150px e float:left */
+  width: auto !important;
+  float: none !important;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* Forza l'occulsione completa degli elementi nascosti */
+.stakko-setting-min[style*="display: none"],
+.stakko-setting-step[style*="display: none"] {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Etichetta Extra nascosta finché non c'è un prezzo extra (display:none inline messo dal JS) */
+.stakko-row-inputs label.stakko-setting-extra-label[style*="display: none"],
+.stakko-row-inputs label.stakko-setting-extra-label[style*="display:none"] {
+  display: none !important;
+}
+
+/* Quando nascondi label, nascondi anche il loro contenuto */
+.stakko-row-inputs label.stakko-setting-min:not(:visible),
+.stakko-row-inputs label.stakko-setting-step:not(:visible) {
+  display: none !important;
+}
+
+/* Riorganizza gli input visibili quando alcuni sono nascosti */
+.stakko-row-inputs {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Assicurati che gli input mantengano dimensioni minime */
+.stakko-row-inputs .tiny-input,
+.stakko-row-inputs .wc_input_price {
+  min-height: 30px;
+  box-sizing: border-box;
+}
+
+/* Input Specifici - !important per vincere su stili globali */
+.stakko-row-inputs input.tiny-input {
+  width: 56px !important;
+  min-width: 40px !important;
+  max-width: 100% !important;
+  height: 30px !important;
+  padding: 0 5px !important;
+  text-align: center;
+  font-size: 12px !important;
+  margin: 0 !important;
+}
+
+.stakko-row-inputs input.wc_input_price {
+  width: 72px !important;
+  min-width: 48px !important;
+  max-width: 100% !important;
+  height: 30px !important;
+  padding: 0 5px !important;
+  text-align: right;
+  font-size: 12px !important;
+  margin: 0 !important;
+}
+
+.stakko-row-inputs input.stakko-extra-label-input {
+  width: 130px !important;
+  min-width: 70px !important;
+  max-width: 100% !important;
+  height: 30px !important;
+  padding: 0 6px !important;
+  text-align: left;
+  font-size: 12px !important;
+  margin: 0 !important;
+}
+
+/* Bottone Rimuovi */
+.stakko-row-actions {
+  /* Fissa in alto a destra, indipendente da quanti campi ci sono nella riga */
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.stakko-remove-product-row {
+  color: var(--stakko-danger) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  padding: 0 !important;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.stakko-remove-product-row:hover {
+  background: var(--stakko-danger) !important;
+  color: #fff !important;
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   5. REPEATER CAMPI PERSONALIZZAZIONE (TESTO)
+   ========================================================================== */
+.personalization-options {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: var(--stakko-radius);
+  margin-top: 20px;
+  border-left: 4px solid var(--stakko-primary);
+}
+
+.stakko-field-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+  margin-bottom: 15px;
+  background: #fff;
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: var(--stakko-radius);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.stakko-field-row div {
+  flex: 1;
+}
+
+/* Il contenitore del bottone non deve crescere */
+.stakko-field-row div:last-child {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.stakko-field-row label {
+  font-size: 12px;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.stakko-remove-field-btn {
+  color: #aaa;
+  font-size: 20px;
+  line-height: 1;
+  padding: 5px 10px;
+}
+
+.stakko-remove-field-btn:hover {
+  color: var(--stakko-danger);
+}
+
+/* ==========================================================================
+   6. TOOLBAR & UTILS
+   ========================================================================== */
+.toolbar {
+  margin: 20px 0;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 15px;
+  border-top: solid 1px #ddd;
+  border-bottom: solid 1px #ddd;
+  background-color: #f8f9fa;
+}
+
+.toolbar button {
+  border-radius: var(--stakko-radius);
+  padding: 10px 20px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.toolbar button#add_bundle_group {
+  background: var(--stakko-primary);
+  color: white;
+  padding: 15px;
+}
+
+.toolbar button#add_bundle_group:hover {
+  background: var(--stakko-primary-hover);
+}
+
+/* Signature & Editor */
+.stakko-signature {
+  display: none;
+  text-align: right;
+}
+
+.wp-editor-container {
+  border: 1px solid #ddd;
+  border-radius: var(--stakko-radius);
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 960px) {
+
+  /* Su schermi medi/piccoli, permetti il wrap per evitare rotture */
+  .stakko-product-setting-row {
+    flex-wrap: wrap;
+    padding: 15px 44px 15px 15px;
+  }
+
+  .stakko-row-thumb {
+    margin-right: 15px;
+  }
+
+  .stakko-row-name {
+    flex: 1 1 auto;
+    width: auto;
+    margin-bottom: 10px;
+  }
+
+  .stakko-row-inputs {
+    width: 100%;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px dashed #eee;
+    justify-content: space-between;
+  }
+
+  .bundle-group .form-field.half-width {
+    width: 100%;
+    margin-right: 0;
+  }
+}

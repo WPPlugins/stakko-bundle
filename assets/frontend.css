@@ -1,0 +1,1449 @@
+/*
+ * asset/frontend.css - Versione 2.8.2
+ * Author: Gianfranco Greco con Codice Sorgente
+ * Copyright (c) 2025 Gianfranco Greco
+ * Licensed under the GNU GPL v2 or later: https://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/* --- LAYOUT GENERALE A DUE COLONNE (DESKTOP) --- */
+.stakko-bundle-form,
+.stakko-bundle-form *,
+.stakko-bundle-form *::before,
+.stakko-bundle-form *::after {
+    box-sizing: border-box;
+}
+
+.stakko-bundle-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    position: relative;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.stakko-content-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.stakko-sidebar-col {
+    width: 340px;
+    flex-shrink: 0;
+}
+
+/* STICKY SIDEBAR (Solo Desktop) */
+.stakko-sticky-summary {
+    position: sticky;
+    position: -webkit-sticky;
+    top: 160px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    z-index: 90;
+}
+
+.stakko-summary-title {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 1.3em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.stakko-bundle-price {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #0073aa;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.stakko-price-label {
+    font-size: 0.4em;
+    color: #777;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+/* Stile Etichetta Sotto Prezzo */
+.stakko-price-sublabel {
+    font-size: 1em;
+    color: #666;
+    /* O un colore di brand, es #d63384 per promo */
+    margin-bottom: 15px;
+    line-height: 1.3;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Fix per Mobile Bar: Flex Column per il prezzo */
+.stakko-mobile-sticky-bar {
+    /* Assicurati che il display sia flex nel css originale */
+    align-items: center;
+}
+
+.stakko-mobile-price-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-right: auto;
+    /* Spinge il bottone a destra */
+    text-align: center;
+}
+
+.stakko-price-sublabel.mobile {
+    font-size: 0.9em;
+    font-weight: 700;
+    margin-bottom: 0;
+    margin-top: 2px;
+    max-width: 200px;
+    /* Evita che spinga via il bottone su schermi piccoli */
+    white-space: normal;
+    line-height: 1.1;
+    padding: 5px;
+}
+
+.stakko-summary-actions .single_add_to_cart_button {
+    width: 100%;
+    margin-top: 10px;
+    justify-content: center;
+    padding: 18px;
+    font-size: 1.1em;
+}
+
+/* NASCONDI SIDEBAR SU MOBILE */
+.stakko-mobile-sticky-bar {
+    display: none;
+}
+
+/* --- STILI DEL CONTENUTO --- */
+
+.stakko-bundle-instructions {
+    padding: 25px;
+    margin-bottom: 30px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-left: 5px solid #0073aa;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    font-size: 1.05em;
+    line-height: 1.6;
+    color: #444;
+}
+
+.stakko-bundle-group {
+    container: stakko-group / inline-size;
+    margin-bottom: 30px;
+    padding: 25px;
+    border: 1px solid #e0e0e0;
+    border-left: 5px solid #ccc;
+    transition: all 0.3s ease;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.stakko-group-incomplete {
+    border-left-color: #d63638 !important;
+    background-color: rgba(214, 54, 56, 0.04) !important;
+}
+
+.stakko-group-complete {
+    border-left-color: #46b450 !important;
+    background-color: rgba(70, 180, 80, 0.06) !important;
+}
+
+.stakko-group-title {
+    font-size: 1.6em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #23282d;
+    font-weight: 700;
+}
+
+.stakko-group-description {
+    font-style: normal;
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 0.95em;
+}
+
+.stakko-group-header-price {
+    font-size: 0.9em;
+    color: #2271b1;
+    /* Colore standard WooCommerce o il tuo brand color */
+    background: #f0f6fc;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 10px;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+/* Item Prodotto */
+.stakko-product-item {
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    background: #fff;
+    transition: all 0.2s;
+}
+
+.stakko-product-item:hover {
+    border-color: #ccc;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.stakko-product-item>label {
+    display: flex;
+    align-items: flex-start;
+    /* Allinea in alto */
+    cursor: pointer;
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+.stakko-product-item input[type="radio"],
+.stakko-product-item input[type="checkbox"] {
+    margin-right: 20px;
+    margin-top: 10px;
+    /* Allineamento ottico con l'immagine */
+    min-width: 22px;
+    height: 22px;
+    accent-color: #0073aa;
+}
+
+/* --- IMMAGINI DESKTOP --- */
+.stakko-product-thumbnail {
+    margin-right: 25px;
+    flex-shrink: 0;
+}
+
+.stakko-product-thumbnail img {
+    width: 300px;
+    height: 300px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: transform 0.2s;
+    background: #fff;
+    display: block;
+}
+
+.stakko-product-thumbnail img:hover {
+    transform: scale(1.02);
+    border-color: #0073aa;
+}
+
+/* Container relativo per posizionare le frecce */
+.stakko-gallery-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 280px !important;
+    height: 320px !important;
+    margin: 0 auto;
+    /* Centrato */
+    background: #fff;
+    border-radius: 8px;
+    /* Opzionale: stondatura */
+}
+
+/* Immagini: di base nascoste, tranne quella attiva */
+.stakko-thumbnail-image {
+    display: none !important;
+    /* Forza il nascondimento contro ogni stile del tema */
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.2s ease;
+}
+
+.stakko-thumbnail-image.active {
+    display: block !important;
+    /* Forza la visualizzazione */
+}
+
+/* Navigazione Frecce */
+.stakko-gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    width: 30px;
+    /* Leggermente più grandi per il dito */
+    height: 30px;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 90;
+    /* Z-index alto per stare sopra l'immagine */
+    opacity: 0;
+    transition: opacity 0.2s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Mostra frecce in hover */
+.stakko-gallery-wrapper:hover .stakko-gallery-nav {
+    opacity: 1;
+}
+
+.stakko-prev {
+    left: 5px;
+}
+
+.stakko-next {
+    right: 5px;
+}
+
+/* Contatore */
+.stakko-gallery-counter {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 90;
+}
+
+/* --- INFO COLONNA & INPUT NUMERO (MODIFICA APPLICATA) --- */
+.stakko-product-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    /* Impila nome, prezzo e input */
+    justify-content: flex-start;
+    padding-top: 5px;
+}
+
+.stakko-product-name {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.stakko-product-price {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #0073aa;
+    margin-bottom: 10px;
+}
+
+/* Wrapper Quantità (dentro Info) */
+.stakko-qty-wrapper {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.stakko-qty-badge {
+    background: #2271b1;
+    color: white;
+    font-size: 0.85em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.stakko-quantity-input {
+    width: 100%;
+    /* Occupa tutto lo spazio della colonna info come richiesto */
+    text-align: center;
+    height: 45px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-left: 0;
+    /* Reset margine */
+}
+
+/* Campi Dinamici */
+.stakko-variation-container,
+.stakko-variation-sets-container,
+.stakko-personalization-field-container,
+.stakko-extra-units-container {
+    margin-top: 15px;
+    padding: 15px;
+    background: #fcfcfc;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    border-left: 3px solid #ddd;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.stakko-extra-units-container {
+    border-left-color: #2271b1;
+    background: #f8fafc;
+}
+
+.stakko-extra-units-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.stakko-extra-units-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    margin: 0;
+}
+
+.stakko-extra-units-rate {
+    font-size: 0.85em;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.stakko-extra-units-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stakko-extra-plus-prefix {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #2271b1;
+}
+
+.stakko-bundle-container input.stakko-extra-units-input {
+    width: 90px !important;
+    min-height: 48px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    padding: 0 10px;
+}
+
+.stakko-bundle-container input.stakko-extra-units-input:focus-visible {
+    outline: 3px solid #0b57d0;
+    outline-offset: 2px;
+    border-color: #0b57d0;
+}
+
+@media (pointer: coarse) {
+    .stakko-bundle-container input.stakko-extra-units-input {
+        min-height: 52px;
+    }
+}
+
+.stakko-extra-units-subtotal {
+    display: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #0f766e;
+    background: #ccfbf1;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.stakko-extra-units-subtotal.has-extra {
+    display: inline-block;
+}
+
+.stakko-variation-field,
+.stakko-personalization-field {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.stakko-variation-field:last-child,
+.stakko-personalization-field:last-child {
+    margin-bottom: 0;
+}
+
+.stakko-variation-field>label,
+.stakko-personalization-field>label {
+    font-weight: 600;
+    margin-right: 15px;
+    min-width: 120px;
+    color: #555;
+}
+
+.stakko-variation-field select,
+.stakko-personalization-field input[type="text"] {
+    width: 100%;
+    height: 40px;
+}
+
+.stakko-variation-set {
+    padding-top: 20px;
+    border-top: 1px dashed #ddd;
+    margin-top: 20px;
+}
+
+.stakko-variation-set:first-child {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.stakko-variation-set h5 {
+    margin: 0 0 15px;
+    font-size: 1em;
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+select option:disabled {
+    color: #ccc;
+}
+
+.stakko-bundle-container input[type="text"],
+.stakko-bundle-container input[type="number"],
+.stakko-bundle-container select {
+    border: 1px solid #ddd;
+    background-color: #fff;
+    color: #333;
+    outline: 0;
+    transition: border-color 0.2s;
+    padding: 0 15px;
+    border-radius: 4px;
+}
+
+.stakko-bundle-container input[type="text"]:focus,
+.stakko-bundle-container input[type="number"]:focus,
+.stakko-bundle-container select:focus {
+    border-color: #0073aa;
+    box-shadow: 0 0 0 1px #0073aa;
+}
+
+.stakko-personalization-input.stakko-input-error {
+    border-color: #d63638 !important;
+    background-color: #fff8f8;
+}
+
+.stakko-personalization-field-container .required,
+.stakko-personalization-field .required {
+    color: #d63638;
+    font-weight: bold;
+    margin-left: 3px;
+}
+
+/* Lightbox */
+.stakko-lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 99999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.stakko-lightbox.show {
+    display: flex;
+    opacity: 1;
+}
+
+.stakko-lightbox-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.stakko-lightbox.show .stakko-lightbox-content {
+    transform: scale(1);
+}
+
+.stakko-lightbox-image {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.stakko-lightbox-close {
+    position: absolute;
+    top: -40px;
+    right: -10px;
+    color: #fff;
+    font-size: 40px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s;
+    opacity: 0.8;
+}
+
+.stakko-lightbox-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.stakko-lightbox-caption {
+    color: #fff;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+body.stakko-lightbox-open {
+    overflow: hidden;
+}
+
+/* --- RESPONSIVE & MOBILE BAR --- */
+@media (max-width: 991px) {
+    .stakko-bundle-layout {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .stakko-sidebar-col {
+        display: none;
+    }
+
+    .stakko-bundle-instructions,
+    .stakko-bundle-group {
+        padding: 20px 15px;
+    }
+
+    /* --- LAYOUT MOBILE PRODOTTO --- */
+    .stakko-product-item {
+        padding-bottom: 20px;
+    }
+
+    .stakko-product-item>label {
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    /* RIGA 1: Immagine Grande Centrata */
+    .stakko-product-thumbnail {
+        width: 100%;
+        text-align: center;
+        margin-right: 0;
+        margin-bottom: 20px;
+        order: -1;
+    }
+
+    .stakko-product-thumbnail img {
+        width: 85%;
+        max-width: 300px;
+        height: auto;
+        aspect-ratio: 1/1;
+        margin: 0 auto;
+        display: block;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* RIGA 2: Checkbox + Testo + Quantità */
+    .stakko-product-item input[type="radio"],
+    .stakko-product-item input[type="checkbox"] {
+        margin-right: 15px;
+        flex-shrink: 0;
+        margin-top: 0;
+        /* Reset margine desktop */
+    }
+
+    .stakko-product-info {
+        flex-direction: row;
+        /* Rimetti in riga su mobile se vuoi checkbox+testo+qty allineati */
+        flex-wrap: wrap;
+        align-items: center;
+        width: auto;
+        flex: 1;
+        padding-top: 0;
+    }
+
+    .stakko-product-name {
+        width: 100%;
+        /* Nome su riga propria */
+        font-size: 1em;
+        line-height: 1.3;
+        margin-bottom: 5px;
+    }
+
+    .stakko-product-price {
+        margin-right: auto;
+        margin-bottom: 0;
+    }
+
+    .stakko-qty-wrapper {
+        margin-top: 0;
+        width: 70px;
+        /* Larghezza fissa su mobile */
+    }
+
+    .stakko-quantity-input {
+        width: 100%;
+        height: 40px;
+    }
+
+    /* Sticky Bar Mobile (Solo quando la modalità riepilogo è sidebar) */
+    .stakko-summary-pos-sidebar .stakko-mobile-sticky-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        border-top: 1px solid #ddd;
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        padding: 15px 20px;
+        z-index: 9999;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    .stakko-mobile-price {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stakko-mobile-price .stakko-price-label {
+        font-size: 10px;
+        margin-bottom: 2px;
+        display: none;
+    }
+
+    .stakko-mobile-price .stakko-price-value {
+        font-size: 1.4em;
+        font-weight: 800;
+        color: #0073aa;
+    }
+
+    .stakko-mobile-submit-btn {
+        margin: 0;
+        padding: 12px 25px;
+        font-size: 1em;
+        border-radius: 50px;
+    }
+
+    body.stakko-has-mobile-bottom-bar {
+        padding-bottom: 100px;
+    }
+}
+
+/* Stili Carrello */
+.stakko-cart-bundle-info {
+    display: block !important;
+    margin-top: 8px;
+    font-size: 0.85em;
+    background: rgba(0, 115, 170, 0.05);
+    padding: 5px 10px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+/* Specifico per pagina carrello principale */
+.woocommerce-cart .stakko-cart-bundle-info {
+    display: block !important;
+    margin-top: 10px;
+    clear: both;
+}
+
+.stakko-bundle-label {
+    display: block;
+    font-weight: 700;
+    color: #0073aa;
+    margin-bottom: 2px;
+}
+
+.stakko-edit-bundle-link {
+    font-size: 0.9em;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #999;
+    transition: all 0.2s;
+}
+
+.stakko-edit-bundle-link:hover {
+    color: #0073aa;
+    border-bottom-color: #0073aa;
+}
+
+/* --- STILI CART ITEM (TABLE ROW) - Sfondi alternati per bundle --- */
+
+/* Rimuovi TUTTI i bordi del tema per gli item del bundle */
+tr.cart_item.stakko-cart-item-child td {
+    border-bottom: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* Bundle con sfondo GIALLO (bundle dispari) */
+tr.cart_item.stakko-cart-item-child.stakko-bundle-color-1 td {
+    background-color: rgba(255, 235, 59, 0.15) !important;
+}
+
+/* Bundle con sfondo AZZURRO (bundle pari) */
+tr.cart_item.stakko-cart-item-child.stakko-bundle-color-2 td {
+    background-color: rgba(33, 150, 243, 0.15) !important;
+}
+
+/* Spazio sopra il primo item di ogni bundle per separazione visiva */
+tr.cart_item.stakko-group-start td {
+    padding-top: 12px !important;
+}
+
+/* Spazio sotto l'ultimo item di ogni bundle per separazione visiva */
+tr.cart_item.stakko-group-end td,
+tr.cart_item.stakko-group-single td {
+    padding-bottom: 12px !important;
+}
+
+/* --- Stili info bundle dentro la cella prodotto --- */
+.stakko-cart-item-name-wrapper {
+    display: block;
+    position: relative;
+}
+
+/* Rimuovi bordi interni dal wrapper - ora li gestisce il TR */
+.stakko-group-start-internal,
+.stakko-group-middle-internal,
+.stakko-group-end-internal,
+.stakko-group-single-internal {
+    border-left: none;
+    padding-left: 0;
+}
+
+/* Stile link "Modifica Bundle" */
+.stakko-edit-bundle-link {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 2px 8px;
+    background: #f0f0f1;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    text-decoration: none !important;
+    font-size: 0.85em !important;
+    color: #333 !important;
+}
+
+.stakko-edit-bundle-link:hover {
+    background: #fff;
+    border-color: #0073aa;
+    color: #0073aa !important;
+}
+
+/* MOBILE FIX: Frecce sempre visibili su schermi piccoli */
+@media (max-width: 768px) {
+    .stakko-gallery-nav {
+        opacity: 1 !important;
+    }
+}
+
+/* --- POSIZIONAMENTO BUNDLE --- */
+.stakko-wrapper {
+    width: 100%;
+    clear: both;
+    margin-top: 20px;
+    box-sizing: border-box;
+}
+
+.stakko-wrapper.stakko-position-after_summary {
+    float: none;
+    display: block;
+}
+
+/* --- FORCE FULL WIDTH POSITIONING --- */
+.stakko-position-manual,
+.stakko-wrapper {
+    clear: both;
+    width: 100%;
+    display: block;
+}
+
+.is-layout-constrained > .stakko-wrapper:not(.stakko-position-inside_summary),
+.wp-site-blocks .stakko-wrapper:not(.stakko-position-inside_summary) {
+    max-width: var(--wp--style--global--wide-size, 1280px) !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.woocommerce div.product form.cart .stakko-wrapper,
+.woocommerce div.product .stakko-wrapper {
+    margin-top: 20px;
+}
+
+/* Rilevamento autofill di Chrome: quando il browser autocompila un campo di
+   personalizzazione, l'animazione 'stakkoAutofillStart' parte e il JS rivalida
+   il bundle (Chrome non emette input/change affidabili con l'autofill). */
+@keyframes stakkoAutofillStart {
+    from { /* placeholder: serve solo a far scattare animationstart */ }
+    to { }
+}
+input.stakko-personalization-input:-webkit-autofill {
+    animation-name: stakkoAutofillStart;
+    animation-duration: 0.001s;
+}
+
+/* ==========================================================================
+   GRAFICA NATIVA WOOCOMMERCE & TEMA (.stakko-style-theme-native)
+   ========================================================================== */
+.stakko-style-theme-native,
+.stakko-style-theme-native .stakko-group-title,
+.stakko-style-theme-native .stakko-product-name,
+.stakko-style-theme-native .stakko-summary-title {
+    font-family: inherit;
+    color: var(--wp--preset--color--contrast, inherit);
+}
+
+.stakko-style-theme-native .stakko-bundle-instructions,
+.stakko-style-theme-native .stakko-bundle-group,
+.stakko-style-theme-native .stakko-product-item,
+.stakko-style-theme-native .stakko-sticky-summary {
+    background: var(--wp--preset--color--base, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.stakko-style-theme-native .stakko-bundle-group.stakko-group-complete {
+    border-left: 4px solid var(--wc-green, #46b450) !important;
+    background: transparent !important;
+}
+
+.stakko-style-theme-native .stakko-bundle-group.stakko-group-incomplete {
+    border-left: 4px solid var(--wc-red, #d63638) !important;
+    background: transparent !important;
+}
+
+.stakko-style-theme-native .stakko-product-price,
+.stakko-style-theme-native .stakko-bundle-price,
+.stakko-style-theme-native .stakko-mobile-price .stakko-price-value {
+    color: inherit;
+    background: transparent;
+}
+
+.stakko-style-theme-native .stakko-qty-badge,
+.stakko-style-theme-native .stakko-group-header-price {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    color: inherit;
+}
+
+.stakko-style-theme-native .stakko-bundle-container input[type="text"],
+.stakko-style-theme-native .stakko-bundle-container input[type="number"],
+.stakko-style-theme-native .stakko-bundle-container select {
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    background-color: var(--wp--preset--color--base, #fff);
+    color: inherit;
+    box-shadow: none;
+}
+
+.stakko-style-theme-native .stakko-product-thumbnail img {
+    border: none;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   DESCRIZIONE BREVE PRODOTTO E MODALE DESCRIZIONE COMPLETA
+   ========================================================================== */
+.stakko-product-excerpt {
+    font-size: 0.9em;
+    line-height: 1.45;
+    color: #555;
+    margin: 2px 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.stakko-product-excerpt-text {
+    display: block;
+}
+
+.stakko-open-desc-modal {
+    appearance: none;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 0.92em !important;
+    font-weight: 600 !important;
+    color: #0073aa !important;
+    text-decoration: underline !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    line-height: 1.3 !important;
+    min-height: 0 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+.stakko-open-desc-modal:hover,
+.stakko-open-desc-modal:focus-visible {
+    color: #005177 !important;
+    text-decoration: none !important;
+}
+
+dialog.stakko-desc-modal {
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    max-width: 680px;
+    width: calc(100% - 32px);
+    max-height: 85vh;
+    background: #fff;
+    color: #23282d;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    margin: auto;
+    overflow: hidden;
+}
+
+dialog.stakko-desc-modal::backdrop {
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.stakko-desc-modal-inner {
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+}
+
+.stakko-desc-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f8fafc;
+}
+
+.stakko-desc-modal-title {
+    margin: 0 !important;
+    font-size: 1.25em !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    line-height: 1.3 !important;
+}
+
+.stakko-desc-modal-close {
+    appearance: none;
+    background: transparent !important;
+    border: none !important;
+    font-size: 28px !important;
+    line-height: 1 !important;
+    color: #64748b !important;
+    cursor: pointer !important;
+    padding: 4px 8px !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+}
+
+.stakko-desc-modal-close:hover {
+    color: #0f172a !important;
+    background: #e2e8f0 !important;
+}
+
+.stakko-desc-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    font-size: 1em;
+    line-height: 1.65;
+    color: #334155;
+}
+
+.stakko-desc-modal-body p:first-child {
+    margin-top: 0;
+}
+
+.stakko-desc-modal-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   BUNDLE INCOMPLETO: il pulsante resta cliccabile e spiega cosa manca
+   ========================================================================== */
+/* Aspetto "disattivato" ma cliccabile (alcuni temi mettono pointer-events:none su .disabled) */
+.stakko-bundle-form .single_add_to_cart_button.stakko-is-incomplete,
+.stakko-bundle-form .stakko-mobile-submit-btn.stakko-is-incomplete {
+    opacity: 0.55;
+    cursor: pointer;
+    pointer-events: auto !important;
+}
+
+/* Messaggio dentro il gruppo incompleto */
+.stakko-group-issue {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 15px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: rgba(214, 54, 56, 0.08);
+    color: #b32d2e;
+    font-weight: 600;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+.stakko-group-issue::before {
+    content: "!";
+    flex: 0 0 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #d63638;
+    color: #fff;
+    font-size: 13px;
+    line-height: 20px;
+    text-align: center;
+}
+
+.stakko-group-issue:focus {
+    outline: none;
+}
+
+/* Evidenziazione del gruppo raggiunto dallo scroll */
+@keyframes stakkoGroupAttention {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(214, 54, 56, 0); }
+    30%, 70% { box-shadow: 0 0 0 4px rgba(214, 54, 56, 0.45); }
+}
+
+.stakko-bundle-group.stakko-group-attention {
+    animation: stakkoGroupAttention 1.5s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stakko-bundle-group.stakko-group-attention {
+        animation: none;
+        box-shadow: 0 0 0 3px rgba(214, 54, 56, 0.45);
+    }
+}
+
+/* Elenco dei gruppi da completare sotto il pulsante */
+.stakko-missing-summary {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: rgba(214, 54, 56, 0.06);
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.stakko-missing-summary p {
+    margin: 0 0 4px;
+    font-weight: 600;
+    color: #b32d2e;
+}
+
+.stakko-missing-summary ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.stakko-missing-summary li {
+    margin: 2px 0;
+}
+
+.stakko-missing-summary a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   PRODOTTI ESAURITI
+   ========================================================================== */
+/* Visibile ma non selezionabile: foto e "Leggi descrizione" restano cliccabili */
+.stakko-bundle-form .stakko-product-item.stakko-out-of-stock,
+.stakko-bundle-form .stakko-product-item.stakko-out-of-stock:hover,
+.stakko-bundle-form .stakko-product-item.stakko-out-of-stock.hover-modern {
+    background: #fafafa;
+    border-color: #eee;
+    box-shadow: none;
+    transform: none;
+}
+
+.stakko-bundle-form .stakko-product-item.stakko-out-of-stock > label {
+    cursor: not-allowed;
+}
+
+.stakko-bundle-form .stakko-product-item.stakko-out-of-stock .stakko-product-thumbnail {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
+.stakko-bundle-form .stakko-product-item.stakko-out-of-stock .stakko-product-name,
+.stakko-bundle-form .stakko-product-item.stakko-out-of-stock .stakko-product-price {
+    opacity: 0.6;
+}
+
+.stakko-stock-badge {
+    display: inline-block;
+    margin: 4px 0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(214, 54, 56, 0.1);
+    color: #b32d2e;
+    font-size: 0.8em;
+    font-weight: 600;
+    line-height: 1.5;
+    align-self: flex-start; /* in .stakko-product-info (flex colonna) non deve allungarsi a tutta riga */
+}
+
+/* Opzione di variante esaurita (taglia, colore...) */
+.stakko-bundle-form .stakko-variation-select option:disabled {
+    color: #999;
+}
+
+/* Gruppo senza nessun prodotto disponibile */
+.stakko-group-stock-notice {
+    margin: 0 0 15px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: rgba(219, 166, 23, 0.12);
+    color: #8a6100;
+    font-weight: 600;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   CARRELLO A BLOCCHI (WooCommerce Cart block)
+   Classi aggiunte da frontend-blocks-cart.js con i dati della Store API
+   ========================================================================== */
+.wc-block-cart tr.stakko-cart-item-child {
+    --stakko-bundle-bg: rgba(255, 235, 59, 0.15);
+    --stakko-bundle-accent: rgba(230, 180, 0, 0.9);
+    background-color: var(--stakko-bundle-bg);
+}
+
+.wc-block-cart tr.stakko-cart-item-child.stakko-bundle-color-2 {
+    --stakko-bundle-bg: rgba(33, 150, 243, 0.12);
+    --stakko-bundle-accent: rgba(33, 150, 243, 0.85);
+}
+
+/* Cornice: barra colorata a sinistra di ogni riga del bundle */
+.wc-block-cart tr.stakko-cart-item-child > td:first-child {
+    box-shadow: inset 4px 0 0 var(--stakko-bundle-accent);
+}
+
+/* Righe dello stesso bundle unite: niente separatore tra una e l'altra */
+.wc-block-cart tr.stakko-cart-item-child.stakko-group-middle,
+.wc-block-cart tr.stakko-cart-item-child.stakko-group-end,
+.wc-block-cart tr.stakko-cart-item-child.stakko-group-middle > td,
+.wc-block-cart tr.stakko-cart-item-child.stakko-group-end > td {
+    border-top: 0 !important; /* senza bordo la barra colorata resta continua */
+}
+
+/* Distanza dal bordo colorato: il blocco mette l'immagine a filo della riga */
+.wc-block-cart tr.stakko-cart-item-child > td:first-child {
+    padding-left: 14px;
+}
+
+.wc-block-cart tr.stakko-cart-item-child > td:last-child {
+    padding-right: 12px;
+}
+
+/* Riga del bundle che segue l'intestazione: niente separatore */
+.wc-block-cart tr.stakko-cart-item-child.stakko-group-start > td,
+.wc-block-cart tr.stakko-cart-item-child.stakko-group-single > td {
+    border-top: 0 !important;
+}
+
+/* Cestino nascosto sulle singole righe del bundle: si usa "Elimina bundle" */
+.wc-block-cart tr.stakko-cart-item-child .wc-block-cart-item__remove-link {
+    display: none !important;
+}
+
+/* Intestazione del bundle (riga aggiunta da frontend-blocks-cart.js) */
+.wc-block-cart tr.stakko-bundle-header > td {
+    padding: 12px 12px 4px 14px !important;
+}
+
+.wc-block-cart tr.stakko-bundle-header .stakko-cart-bundle-info {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-size: 0.9em;
+}
+
+.wc-block-cart tr.stakko-bundle-header .stakko-bundle-label {
+    margin: 0;
+}
+
+/* ==========================================================================
+   AZIONI DEL BUNDLE NEL CARRELLO (classico e a blocchi)
+   ========================================================================== */
+.stakko-bundle-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.stakko-bundle-actions .stakko-edit-bundle-link,
+.stakko-bundle-actions .stakko-remove-bundle-link {
+    margin-top: 0;
+}
+
+.stakko-remove-bundle-link {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #f0f0f1;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font: inherit;
+    font-size: 0.85em !important;
+    line-height: inherit;
+    color: #333 !important;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.stakko-remove-bundle-link:hover,
+.stakko-remove-bundle-link:focus-visible {
+    background: #fff;
+    border-color: #b32d2e;
+    color: #b32d2e !important;
+}
+
+.stakko-remove-bundle-link.is-loading {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Carrello classico: il box sta sopra il nome del primo prodotto */
+.stakko-cart-bundle-info.stakko-cart-bundle-info-top {
+    margin: 0 0 8px;
+}
+
+.stakko-cart-bundle-info-top .stakko-bundle-label {
+    margin-bottom: 4px;
+}
+.stakko-product-excerpt {
+    font-size: 0.9em;
+    line-height: 1.45;
+    color: #555;
+    margin: 2px 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+.stakko-open-desc-modal {
+    appearance: none;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 0.92em !important;
+    font-weight: 600 !important;
+    color: #0073aa !important;
+    text-decoration: underline !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    line-height: 1.3 !important;
+    min-height: 0 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+dialog.stakko-desc-modal {
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    max-width: 680px;
+    width: calc(100% - 32px);
+    max-height: 85vh;
+    background: #fff;
+    color: #23282d;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    margin: auto;
+    overflow: hidden;
+}
+dialog.stakko-desc-modal::backdrop {
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+}
+.stakko-desc-modal-inner {
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+}
+.stakko-desc-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f8fafc;
+}
+.stakko-desc-modal-title {
+    margin: 0 !important;
+    font-size: 1.25em !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+}
+.stakko-desc-modal-close {
+    appearance: none;
+    background: transparent !important;
+    border: none !important;
+    font-size: 28px !important;
+    line-height: 1 !important;
+    color: #64748b !important;
+    cursor: pointer !important;
+    padding: 4px 8px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+}
+.stakko-desc-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    font-size: 1em;
+    line-height: 1.65;
+    color: #334155;
+}

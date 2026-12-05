@@ -1,0 +1,1909 @@
+# Copyright (C) 2026 Nero Digitale
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Stakko – Product Bundles for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wooc-bundle-gia70\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-17T01:01:17+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: stakko-bundle\n"
+
+#. Plugin Name of the plugin
+#: stakko-bundle.php
+msgid "Stakko – Product Bundles for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: stakko-bundle.php
+msgid "Build configurable product bundles: groups of products customers pick from, with fixed or calculated pricing."
+msgstr ""
+
+#. Author of the plugin
+#: stakko-bundle.php
+msgid "Nero Digitale"
+msgstr ""
+
+#. Author URI of the plugin
+#: stakko-bundle.php
+msgid "https://nerodigitale.it"
+msgstr ""
+
+#: includes/class-stakko-settings.php:165
+msgid "Stakko Settings"
+msgstr ""
+
+#: includes/class-stakko-settings.php:165
+msgid "Bundle Settings"
+msgstr ""
+
+#: includes/class-stakko-settings.php:175
+msgid "Stakko settings"
+msgstr ""
+
+#: includes/class-stakko-settings.php:181
+msgid "General settings"
+msgstr ""
+
+#: includes/class-stakko-settings.php:183
+#: includes/class-stakko-settings.php:396
+msgid "Bundles"
+msgstr ""
+
+#: includes/class-stakko-settings.php:185
+msgid "Guide"
+msgstr ""
+
+#: includes/class-stakko-settings.php:193
+msgid "Plugin classic (clean and neutral)"
+msgstr ""
+
+#: includes/class-stakko-settings.php:194
+msgid "WooCommerce and site theme default style"
+msgstr ""
+
+#: includes/class-stakko-settings.php:201
+msgid "Style and theme"
+msgstr ""
+
+#: includes/class-stakko-settings.php:203
+msgid "Defaults for all bundles."
+msgstr ""
+
+#: includes/class-stakko-settings.php:208
+msgid "Front-end style"
+msgstr ""
+
+#: includes/class-stakko-settings.php:219
+msgid "With \"WooCommerce and theme default style\", the bundle uses the colours, fonts, buttons and form styles of the active theme (block themes included)."
+msgstr ""
+
+#: includes/class-stakko-settings.php:227
+msgid "Products and summary layout"
+msgstr ""
+
+#: includes/class-stakko-settings.php:236
+msgid "Configurator position on the product page"
+msgstr ""
+
+#: includes/class-stakko-settings.php:241
+msgid "Below the image / after the summary (recommended)"
+msgstr ""
+
+#: includes/class-stakko-settings.php:244
+msgid "Inside the summary / Add to cart block (native WooCommerce and block themes)"
+msgstr ""
+
+#: includes/class-stakko-settings.php:247
+msgid "At the bottom of the page (after the description/reviews tabs)"
+msgstr ""
+
+#: includes/class-stakko-settings.php:250
+msgid "Manual (with the shortcode only)"
+msgstr ""
+
+#: includes/class-stakko-settings.php:254
+msgid "Choose where to show the bundle configurator on the product page. In block themes the native \"Add to cart with options\" block is supported too."
+msgstr ""
+
+#: includes/class-stakko-settings.php:255
+msgid "Shortcode: [stakko_bundle]"
+msgstr ""
+
+#: includes/class-stakko-settings.php:291
+#: assets/bundle-editor.js:33
+#: pro/assets/admin-modern.js:37
+msgid "Single"
+msgstr ""
+
+#: includes/class-stakko-settings.php:291
+msgid "Chooses exactly one product."
+msgstr ""
+
+#: includes/class-stakko-settings.php:291
+msgid "One sweatshirt out of three models."
+msgstr ""
+
+#: includes/class-stakko-settings.php:292
+#: assets/bundle-editor.js:34
+#: pro/assets/admin-modern.js:38
+msgid "Multiple"
+msgstr ""
+
+#: includes/class-stakko-settings.php:292
+msgid "Chooses several products, between a minimum and a maximum."
+msgstr ""
+
+#: includes/class-stakko-settings.php:292
+msgid "From 1 to 2 accessories."
+msgstr ""
+
+#: includes/class-stakko-settings.php:296
+msgid "Stakko guide"
+msgstr ""
+
+#: includes/class-stakko-settings.php:297
+msgid "A bundle is a product made of groups: in each group the customer chooses one or more products, and the bundle price is fixed or calculated from the choices."
+msgstr ""
+
+#: includes/class-stakko-settings.php:299
+msgid "1. Create a bundle"
+msgstr ""
+
+#: includes/class-stakko-settings.php:301
+msgid "Go to Products → Add new product."
+msgstr ""
+
+#: includes/class-stakko-settings.php:302
+msgid "In the Product data box, choose the product type \"Stakko\"."
+msgstr ""
+
+#: includes/class-stakko-settings.php:303
+msgid "Open the \"Stakko\" tab, add the groups and choose the products of each group."
+msgstr ""
+
+#: includes/class-stakko-settings.php:304
+msgid "Choose the price type in the General tab, then publish."
+msgstr ""
+
+#: includes/class-stakko-settings.php:307
+msgid "2. Groups"
+msgstr ""
+
+#: includes/class-stakko-settings.php:311
+msgid "Selection mode"
+msgstr ""
+
+#: includes/class-stakko-settings.php:312
+msgid "What the customer does"
+msgstr ""
+
+#: includes/class-stakko-settings.php:313
+msgid "Example"
+msgstr ""
+
+#: includes/class-stakko-settings.php:329
+msgid "Required group:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:329
+msgid "the bundle cannot be added to the cart until the group is complete. The page shows the customer what is missing."
+msgstr ""
+
+#: includes/class-stakko-settings.php:330
+msgid "Order:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:330
+msgid "drag the groups and the products to change their order."
+msgstr ""
+
+#: includes/class-stakko-settings.php:335
+msgid "3. Prices"
+msgstr ""
+
+#: includes/class-stakko-settings.php:339
+msgid "Fixed price:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:339
+msgid "the bundle costs the regular price set in the General tab, whatever the customer chooses."
+msgstr ""
+
+#: includes/class-stakko-settings.php:340
+#: pro/modules/class-stakko-pro-guide.php:56
+msgid "Calculated price:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:340
+msgid "the sum of the chosen products."
+msgstr ""
+
+#: includes/class-stakko-settings.php:345
+msgid "4. Cart and orders"
+msgstr ""
+
+#: includes/class-stakko-settings.php:349
+msgid "Single line:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:349
+msgid "by default the bundle is one cart line that lists the chosen products."
+msgstr ""
+
+#: includes/class-stakko-settings.php:350
+msgid "Edit from the cart:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:350
+msgid "\"Edit bundle\" opens the bundle page with the choices already made; \"Update bundle\" replaces the cart line."
+msgstr ""
+
+#: includes/class-stakko-settings.php:351
+msgid "Stock:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:351
+msgid "out-of-stock products cannot be chosen. For single-line bundles the stock of the chosen products is reduced with the order and restored if the order is cancelled."
+msgstr ""
+
+#: includes/class-stakko-settings.php:352
+msgid "Block themes:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:352
+msgid "the Cart and Checkout blocks are supported."
+msgstr ""
+
+#: includes/class-stakko-settings.php:357
+msgid "5. Layout"
+msgstr ""
+
+#: includes/class-stakko-settings.php:358
+msgid "The General settings tab sets the layout of every bundle."
+msgstr ""
+
+#: includes/class-stakko-settings.php:362
+#: pro/modules/class-stakko-pro-guide.php:71
+msgid "Style:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:362
+msgid "plugin classic or the style of your theme."
+msgstr ""
+
+#: includes/class-stakko-settings.php:363
+msgid "Configurator position:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:363
+msgid "after the summary, inside the summary, after the tabs, or only where you place the shortcode."
+msgstr ""
+
+#: includes/class-stakko-settings.php:368
+msgid "6. Shortcode"
+msgstr ""
+
+#: includes/class-stakko-settings.php:369
+msgid "Show a bundle on any page, post or page builder element:"
+msgstr ""
+
+#: includes/class-stakko-settings.php:371
+msgid "On the page of the bundle itself, the id can be left out. The Bundles tab lists the shortcode of every bundle."
+msgstr ""
+
+#: includes/class-stakko-settings.php:397
+msgid "Click a shortcode to copy it, then paste it into any page, post or page builder element."
+msgstr ""
+
+#: includes/class-stakko-settings.php:401
+msgid "No bundles yet. Create one from Products → Add new product and choose the product type \"Stakko\"."
+msgstr ""
+
+#: includes/class-stakko-settings.php:407
+msgid "ID"
+msgstr ""
+
+#: includes/class-stakko-settings.php:408
+msgid "Bundle"
+msgstr ""
+
+#: includes/class-stakko-settings.php:409
+msgid "Shortcode"
+msgstr ""
+
+#: includes/class-stakko-settings.php:410
+msgid "Actions"
+msgstr ""
+
+#: includes/class-stakko-settings.php:422
+msgid "Click to copy"
+msgstr ""
+
+#: includes/class-stakko-settings.php:425
+msgid "Edit"
+msgstr ""
+
+#: includes/class-stakko-settings.php:438
+msgid "Settings"
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:41
+#: includes/class-stakko-upgrade.php:82
+msgid "Stakko Pro"
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:48
+msgid "Groups"
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:49
+msgid "Quantity modes: the customer sets how many pieces of each product, up to an exact total or between a minimum and a maximum."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:50
+msgid "Step and default quantity for each product."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:52
+#: pro/modules/class-stakko-pro-pricing.php:135
+msgid "Prices"
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:53
+msgid "Percentage or fixed discount on the calculated price."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:54
+msgid "A price for a product or for a whole group, valid only inside the bundle."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:55
+msgid "Paid extra units, with your own label."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:56
+msgid "A short label below the total price."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:58
+msgid "Products"
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:59
+msgid "Personalisation fields for each chosen product, optional or required."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:61
+msgid "Cart"
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:62
+msgid "Bundle products on separate cart lines, grouped in a frame, editable and removable as a whole."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:63
+msgid "Shipping calculated on the bundle, and coupons applied to the whole bundle."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:65
+msgid "Layout"
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:66
+msgid "Grid view, with a number of columns for each group."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:67
+msgid "Full-width Hero header and summary position (bottom, fixed bar at the bottom or at the top)."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:68
+msgid "Modern style, and a different layout for each bundle."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:70
+msgid "Management"
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:71
+msgid "Copy the groups of a bundle to another site."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:72
+msgid "Direct support from Nero Digitale."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:84
+msgid "Stakko Pro is the complete version of Stakko. It replaces this plugin and uses the same data: your bundles, settings and orders stay as they are."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:93
+#: includes/class-stakko-upgrade.php:128
+msgid "Discover Stakko Pro"
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:94
+msgid "When you activate Stakko Pro, this plugin is deactivated automatically."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:127
+msgid "Stakko Pro adds quantity modes, price rules, personalisation fields, separate cart items and more layouts."
+msgstr ""
+
+#: includes/class-stakko-upgrade.php:130
+msgid "Don't show again"
+msgstr ""
+
+#: includes/plugin/trait-stakko-add-to-cart.php:42
+msgid "This bundle is not available."
+msgstr ""
+
+#. translators: %s: group title.
+#: includes/plugin/trait-stakko-add-to-cart.php:57
+#, php-format
+msgid "Please make a selection for the group \"%s\"."
+msgstr ""
+
+#: includes/plugin/trait-stakko-add-to-cart.php:81
+msgid "This bundle cannot be purchased."
+msgstr ""
+
+#: includes/plugin/trait-stakko-add-to-cart.php:112
+msgid "The bundle could not be added to the cart."
+msgstr ""
+
+#: includes/plugin/trait-stakko-add-to-cart.php:117
+msgid "Bundle updated."
+msgstr ""
+
+#: includes/plugin/trait-stakko-add-to-cart.php:117
+msgid "Products added to the cart."
+msgstr ""
+
+#. translators: %s: group title.
+#: includes/plugin/trait-stakko-add-to-cart.php:214
+#, php-format
+msgid "Invalid selection for the group \"%s\"."
+msgstr ""
+
+#: includes/plugin/trait-stakko-add-to-cart.php:231
+#: assets/frontend.js:223
+msgid "Choose at least one product."
+msgstr ""
+
+#. translators: 1: minimum number of products, 2: number of products chosen.
+#: includes/plugin/trait-stakko-add-to-cart.php:232
+#, php-format
+msgid "Choose at least %1$d products (you chose %2$d)."
+msgid_plural "Choose at least %1$d products (you chose %2$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: maximum number of products, 2: number of products chosen.
+#: includes/plugin/trait-stakko-add-to-cart.php:236
+#, php-format
+msgid "You can choose up to %1$d product (you chose %2$d)."
+msgid_plural "You can choose up to %1$d products (you chose %2$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: group title, 2: what is wrong with the selection.
+#: includes/plugin/trait-stakko-add-to-cart.php:243
+#, php-format
+msgid "Group \"%1$s\": %2$s"
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/plugin/trait-stakko-add-to-cart.php:283
+#, php-format
+msgid "\"%s\" is currently unavailable: remove it from the bundle and choose another product."
+msgstr ""
+
+#. translators: 1: product name, 2: quantity needed, 3: quantity left in stock.
+#: includes/plugin/trait-stakko-add-to-cart.php:287
+#, php-format
+msgid "Not enough stock for \"%1$s\": %2$d needed, %3$s left."
+msgstr ""
+
+#. translators: 1: product name, 2: attribute name (for example Size).
+#: includes/plugin/trait-stakko-add-to-cart.php:328
+#, php-format
+msgid "Incomplete selection for \"%1$s\". Please choose an option for \"%2$s\"."
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/plugin/trait-stakko-add-to-cart.php:340
+#, php-format
+msgid "The option combination chosen for \"%s\" is not available or not valid."
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:17
+#: includes/plugin/trait-stakko-admin.php:33
+#: includes/plugin/trait-stakko-frontend.php:22
+msgid "Stakko"
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:75
+msgid "Instructions for the customer"
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:85
+msgid "Add group"
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:88
+msgid "Expand all"
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:91
+msgid "Collapse all"
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:95
+msgid "Bundle groups"
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:96
+#: assets/bundle-editor.js:118
+msgid "Drag to reorder"
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:163
+msgid "Bundle price type"
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:163
+msgid "Fixed price"
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:163
+msgid "Calculated price"
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:163
+msgid "Choose how the bundle price is calculated."
+msgstr ""
+
+#: includes/plugin/trait-stakko-admin.php:164
+msgid "Enter the total price of the bundle in the \"Regular price\" field of the \"General\" tab."
+msgstr ""
+
+#. translators: %s: bundle product name.
+#: includes/plugin/trait-stakko-cart.php:26
+#, php-format
+msgid "To buy \"%s\", choose the products on the bundle page."
+msgstr ""
+
+#. translators: %s: product name.
+#: includes/plugin/trait-stakko-cart.php:61
+#, php-format
+msgid "\"%s\" is no longer available and has been removed from the cart."
+msgstr ""
+
+#: includes/plugin/trait-stakko-cart.php:105
+#: pro/modules/class-stakko-pro-separate-items.php:642
+#: assets/frontend-blocks-cart.js:111
+#: assets/frontend-blocks-cart.js:148
+msgid "Edit bundle"
+msgstr ""
+
+#: includes/plugin/trait-stakko-cart.php:115
+#: includes/plugin/trait-stakko-orders.php:21
+msgid "Bundle contents"
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:26
+msgid "Product bundle configurator"
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:27
+msgid "Inserts the bundle configurator (works with the Site Editor and block themes)."
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:142
+#: includes/plugin/trait-stakko-frontend.php:147
+msgid "Build your bundle ↓"
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:175
+msgid "Missing product ID."
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:181
+msgid "Invalid product."
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:192
+msgid "Variation not found."
+msgstr ""
+
+#. translators: %d: number of products to choose.
+#: includes/plugin/trait-stakko-frontend.php:205
+#, php-format
+msgid "Choose %d product"
+msgid_plural "Choose %d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: minimum number of products, 2: maximum number of products.
+#: includes/plugin/trait-stakko-frontend.php:208
+#, php-format
+msgid "Choose from %1$d to %2$d products"
+msgstr ""
+
+#. translators: %d: minimum number of products.
+#: includes/plugin/trait-stakko-frontend.php:212
+#, php-format
+msgid "Choose at least %d product"
+msgid_plural "Choose at least %d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/plugin/trait-stakko-frontend.php:299
+msgid "This bundle has not been set up yet."
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:300
+msgid "No product groups found for this bundle. If you imported the product with the WooCommerce CSV importer, the groups may not have been included: copy them with the groups JSON in the bundle panel."
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:302
+msgid "Set up or import the bundle groups"
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:306
+#: includes/plugin/trait-stakko-frontend.php:343
+msgid "Product not set up."
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:333
+msgid "Admin notice: the products linked to the groups of this bundle do not exist on this site."
+msgstr ""
+
+#. translators: %s: comma-separated list of product IDs.
+#: includes/plugin/trait-stakko-frontend.php:336
+#, php-format
+msgid "Product IDs missing or changed after an import: %s."
+msgstr ""
+
+#: includes/plugin/trait-stakko-frontend.php:339
+msgid "Link the products again in the bundle tab"
+msgstr ""
+
+#: includes/plugin/trait-stakko-orders.php:126
+msgid "Stock of the bundle products reduced:"
+msgstr ""
+
+#: includes/plugin/trait-stakko-orders.php:161
+msgid "Stock of the bundle products restored:"
+msgstr ""
+
+#: pro/legacy/class-stakko-legacy.php:374
+msgid "Stakko has deactivated the previous plugin \"WooC Bundle gIA70\". You can delete it once you have checked your bundles."
+msgstr ""
+
+#. translators: 1: number of bundles, 2: number of settings, 3: number of saved carts
+#: pro/legacy/class-stakko-legacy.php:382
+#, php-format
+msgid "Stakko imported the data of the previous plugin: %1$d bundles, %2$d settings, %3$d saved carts. The old data has been kept."
+msgstr ""
+
+#: pro/license/Client.php:184
+#: pro/license/Client.php:215
+msgid "Enter the license key."
+msgstr ""
+
+#: pro/license/Client.php:192
+msgid "License activated on this site."
+msgstr ""
+
+#: pro/license/Client.php:207
+msgid "License removed from this site: the seat is free again."
+msgstr ""
+
+#: pro/license/Client.php:221
+msgid "License checked."
+msgstr ""
+
+#: pro/license/Client.php:398
+msgid "Your license has expired: renew it to receive this update."
+msgstr ""
+
+#: pro/license/Client.php:400
+msgid "Your license has been revoked."
+msgstr ""
+
+#: pro/license/Client.php:402
+msgid "Activate the license on this site to receive this update."
+msgstr ""
+
+#: pro/license/Client.php:404
+msgid "Enter your license key to receive this update."
+msgstr ""
+
+#: pro/license/Client.php:412
+msgid "The license server cannot be reached right now. Please try again in a few minutes."
+msgstr ""
+
+#: pro/license/Client.php:414
+msgid "This license key is not valid for this plugin."
+msgstr ""
+
+#: pro/license/Client.php:416
+msgid "This license has been revoked."
+msgstr ""
+
+#: pro/license/Client.php:418
+msgid "This license is already active on the maximum number of sites. Remove a site from your account to free a seat."
+msgstr ""
+
+#: pro/license/Client.php:420
+msgid "A free trial has already been used on this site. Enter a purchased license key to keep using the plugin."
+msgstr ""
+
+#: pro/license/Client.php:422
+msgid "Too many attempts. Please try again in a few minutes."
+msgstr ""
+
+#. translators: %s: error code returned by the license server
+#: pro/license/Client.php:425
+#, php-format
+msgid "The license server returned an error (%s)."
+msgstr ""
+
+#. translators: %s: plugin name
+#: pro/license/Settings.php:50
+#: pro/license/Settings.php:99
+#, php-format
+msgid "%s license"
+msgstr ""
+
+#: pro/license/Settings.php:63
+msgid "License"
+msgstr ""
+
+#: pro/license/Settings.php:70
+#: pro/license/Settings.php:281
+msgid "You are not allowed to manage this license."
+msgstr ""
+
+#: pro/license/Settings.php:109
+msgid "Enter the license key you received by email to use the plugin on this site."
+msgstr ""
+
+#: pro/license/Settings.php:110
+msgid "Enter the license key you received by email to activate automatic updates on this site."
+msgstr ""
+
+#: pro/license/Settings.php:118
+#: pro/license/Settings.php:126
+msgid "License key"
+msgstr ""
+
+#: pro/license/Settings.php:122
+msgid "Activate license"
+msgstr ""
+
+#: pro/license/Settings.php:127
+msgid "Status"
+msgstr ""
+
+#: pro/license/Settings.php:129
+msgid "Plan"
+msgstr ""
+
+#: pro/license/Settings.php:131
+msgid "Trial ends on"
+msgstr ""
+
+#: pro/license/Settings.php:131
+msgid "Updates until"
+msgstr ""
+
+#: pro/license/Settings.php:131
+msgid "No expiry"
+msgstr ""
+
+#: pro/license/Settings.php:133
+msgid "Sites"
+msgstr ""
+
+#. translators: %d: number of sites using the license
+#: pro/license/Settings.php:136
+#, php-format
+msgid "%d (unlimited)"
+msgstr ""
+
+#. translators: 1: sites in use, 2: maximum sites
+#: pro/license/Settings.php:138
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: pro/license/Settings.php:140
+msgid "this is a development site and does not use a seat"
+msgstr ""
+
+#: pro/license/Settings.php:145
+msgid "Last check"
+msgstr ""
+
+#: pro/license/Settings.php:149
+msgid "When the trial ends the plugin stops working on this site; your settings and data are kept, and they are ready to use again with a purchased license."
+msgstr ""
+
+#: pro/license/Settings.php:151
+#: pro/license/Settings.php:297
+msgid "Buy a license"
+msgstr ""
+
+#: pro/license/Settings.php:154
+msgid "When the license expires the plugin keeps working; only updates and support stop."
+msgstr ""
+
+#: pro/license/Settings.php:156
+msgid "Manage your licenses and sites"
+msgstr ""
+
+#: pro/license/Settings.php:161
+msgid "Check now"
+msgstr ""
+
+#: pro/license/Settings.php:162
+msgid "Deactivate on this site"
+msgstr ""
+
+#. translators: %s: plugin name
+#: pro/license/Settings.php:202
+#, php-format
+msgid "%s: enter your license key to receive updates."
+msgstr ""
+
+#. translators: %s: plugin name
+#: pro/license/Settings.php:205
+#, php-format
+msgid "%s: your license has expired. The plugin keeps working, but updates are paused until you renew."
+msgstr ""
+
+#. translators: %s: plugin name
+#: pro/license/Settings.php:208
+#, php-format
+msgid "%s: the license is not active on this site."
+msgstr ""
+
+#: pro/license/Settings.php:214
+#: pro/license/Settings.php:232
+#: pro/modules/class-stakko-pro-access.php:98
+msgid "License settings"
+msgstr ""
+
+#. translators: %s: plugin name
+#: pro/license/Settings.php:224
+#, php-format
+msgid "%s: the trial has ended and the plugin is paused on this site. Your settings and data are kept: enter a purchased license key to use them again."
+msgstr ""
+
+#. translators: %s: plugin name
+#: pro/license/Settings.php:227
+#, php-format
+msgid "%s is paused on this site: it needs a valid license key. Your settings and data are kept."
+msgstr ""
+
+#. translators: 1: plugin name, 2: number of days
+#: pro/license/Settings.php:262
+#, php-format
+msgid "%1$s: the trial ends in %2$d day. Then the plugin pauses on this site; your settings and data are kept."
+msgid_plural "%1$s: the trial ends in %2$d days. Then the plugin pauses on this site; your settings and data are kept."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro/license/Settings.php:274
+msgid "Hide until the next reminder"
+msgstr ""
+
+#: pro/license/Settings.php:306
+msgid "Request a free trial"
+msgstr ""
+
+#: pro/license/Settings.php:318
+msgid "Trial ended: plugin paused"
+msgstr ""
+
+#: pro/license/Settings.php:318
+msgid "Trial"
+msgstr ""
+
+#: pro/license/Settings.php:321
+msgid "Valid, but not active on this site"
+msgstr ""
+
+#: pro/license/Settings.php:325
+msgid "Active"
+msgstr ""
+
+#: pro/license/Settings.php:327
+msgid "Expired: updates paused"
+msgstr ""
+
+#: pro/license/Settings.php:329
+msgid "Revoked"
+msgstr ""
+
+#: pro/license/Settings.php:331
+msgid "Not valid"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-access.php:61
+msgid "This product is temporarily unavailable. Please come back soon."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-access.php:95
+msgid "The Stakko Pro trial has ended: bundles are paused."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-access.php:96
+msgid "Stakko Pro is paused on this site: it needs a valid license key."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-access.php:97
+msgid "The groups and settings of this bundle are kept as they are, and nothing is changed when you save the product. Customers see the message chosen in the Stakko settings. With a license key, everything works again as before."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-access.php:116
+msgid "Message while paused"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-access.php:123
+msgid "Message for customers"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-access.php:126
+msgid "Shown on the bundle pages in place of the configurator if Stakko Pro is paused (trial ended or license missing). Leave it empty to use the default text."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:41
+#: pro/assets/admin-modern.js:39
+msgid "Quantity"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:41
+msgid "Sets a quantity for each product until the exact total is reached."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:41
+msgid "A box of 6 mixed bottles."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:42
+msgid "Multiple quantity"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:42
+msgid "Sets a quantity for each product, between a minimum and a maximum total."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:42
+msgid "At least 10 pens and pencils in any mix."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:52
+msgid "Personalisation:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:52
+msgid "text fields for each chosen product (for example the name to print), optional or required."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:53
+msgid "Grid columns:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:53
+msgid "with the Grid view, each group can use its own number of columns, or \"Automatic\" to match the number of products."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:56
+msgid "the sum of the chosen products, with an optional percentage or fixed discount."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:58
+msgid "Product price:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:58
+msgid "a price for one product that applies only inside this bundle."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:59
+msgid "Group price:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:59
+msgid "a fixed price for a whole group, whatever is chosen in it. You can show or hide the prices of its products."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:60
+msgid "Extra units:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:60
+msgid "a price for each unit beyond the included one, with your own label (for example \"devices beyond the 15th\")."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:61
+msgid "Default quantity:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:61
+msgid "choosing the product adds more than one piece (a \"2x\" badge is shown)."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:62
+msgid "Label below the price:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:62
+msgid "a short text under the total, for example a promotion."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:66
+msgid "Separate items:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:66
+msgid "with \"Cart mode\", each product gets its own line, grouped in a coloured frame. The bundle can be edited or removed as a whole, and its quantities cannot be changed from the cart."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:67
+msgid "Bundle shipping:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:67
+msgid "with separate items, shipping can use the weight and class of the bundle instead of those of its products."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:68
+msgid "Coupons on the whole bundle:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:68
+msgid "with separate items, a coupon can apply to every product of the bundle."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:71
+msgid "plugin classic, plugin modern, or the style of your theme."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:73
+msgid "Page header:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:73
+msgid "a full-width Hero banner or the standard product gallery and title."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:74
+msgid "Products view:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:74
+msgid "a list or a grid with 2 to 4 columns."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:75
+msgid "Summary position:"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:75
+msgid "where the total and the Add to cart button are shown."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:84
+msgid "The General settings tab sets the defaults. Each bundle can change them in its own \"Stakko\" tab."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:92
+msgid "7. Copy groups to another site"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-guide.php:93
+msgid "At the bottom of the \"Stakko\" tab of a bundle you find its groups as JSON: copy it, paste it into the same box on the other site and update the product. Products are matched by SKU or slug when their IDs are different."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-import-export.php:55
+msgid "Copy bundle groups between sites (export / import JSON)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-import-export.php:59
+msgid "Use this JSON to copy the groups of this bundle to another site (for example from staging to production). You can also use WordPress \"Tools → Export → Products (XML)\"."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-import-export.php:62
+msgid "Current groups JSON (copy this code to move the groups to another site):"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-import-export.php:65
+msgid "Import groups JSON (paste it here and click \"Update\" on the product):"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-import-export.php:82
+msgid "Group import: the pasted JSON is not valid and has been ignored."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:58
+msgid "Plugin modern (cards, shadows, animations, steps)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:67
+msgid "Global defaults. Each bundle can override them in its own product page."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:87
+msgid "Bundle product page header"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:92
+msgid "Automatic (Hero; standard with theme style or the \"Inside the summary\" position)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:95
+#: pro/modules/class-stakko-pro-layout.php:202
+msgid "Full-width Hero banner"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:98
+msgid "WooCommerce and theme standard (native gallery and title)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:102
+msgid "Choose whether to replace the standard product header with the Hero banner or keep the theme's own layout."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:121
+msgid "Bundle products view"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:126
+msgid "List (1 column, horizontal layout)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:129
+#: pro/modules/class-stakko-pro-layout.php:214
+msgid "Grid (multiple columns, vertical cards)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:133
+msgid "Choose how the products are arranged inside the bundle groups."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:139
+#: pro/modules/class-stakko-pro-layout.php:221
+msgid "Grid columns (desktop)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:143
+#: pro/modules/class-stakko-pro-layout.php:224
+msgid "2 columns"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:144
+#: pro/modules/class-stakko-pro-layout.php:225
+msgid "3 columns"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:145
+#: pro/modules/class-stakko-pro-layout.php:226
+msgid "4 columns"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:148
+msgid "Used when the products view is set to \"Grid\". Tablets and phones adapt automatically."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:154
+msgid "Summary and purchase position"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:159
+#: pro/modules/class-stakko-pro-layout.php:236
+msgid "On the right (sticky on desktop, fixed bar on mobile)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:162
+msgid "At the bottom (standard, below the product groups)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:165
+msgid "Fixed at the bottom (sticky bar always visible)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:168
+msgid "Fixed at the top (sticky bar always visible)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:172
+msgid "Choose where to show the total price box and the Add to cart button."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:183
+msgid "Layout and display (this bundle only)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:186
+msgid "Style"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:188
+#: pro/modules/class-stakko-pro-layout.php:200
+#: pro/modules/class-stakko-pro-layout.php:212
+#: pro/modules/class-stakko-pro-layout.php:223
+#: pro/modules/class-stakko-pro-layout.php:235
+#: pro/modules/class-stakko-pro-layout.php:248
+msgid "Use the global setting (default)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:189
+msgid "Plugin classic"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:190
+msgid "Plugin modern (cards, shadows, steps)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:191
+msgid "WooCommerce and theme default style"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:194
+msgid "Choose a style for this bundle or use the global one."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:198
+msgid "Page header"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:201
+msgid "Automatic (Hero; standard with theme style or \"Inside the summary\")"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:203
+msgid "WooCommerce and theme standard"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:206
+msgid "Choose between the Hero banner and the standard WooCommerce/theme gallery and title."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:210
+msgid "Products view"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:213
+msgid "List (1 column, horizontal)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:217
+msgid "Show the group products as a 1-column list or as a grid."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:229
+msgid "Number of columns on desktop when the products view is set to Grid."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:233
+msgid "Summary position"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:237
+msgid "At the bottom (standard, below the groups)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:238
+msgid "Fixed at the bottom (always visible)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:239
+msgid "Fixed at the top (always visible)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:242
+msgid "Choose where to place the total price summary and the purchase button."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:246
+msgid "Configurator position"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:249
+msgid "Below the image / after the summary"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:250
+msgid "Inside the summary / Add to cart block (FSE)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:251
+msgid "At the bottom of the page (after the tabs)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:252
+msgid "Manual (shortcode only)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-layout.php:255
+msgid "Where to place the configurator on the product page."
+msgstr ""
+
+#. translators: 1: personalisation field label, 2: product name.
+#: pro/modules/class-stakko-pro-personalization.php:47
+#, php-format
+msgid "The \"%1$s\" field for %2$s is required."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:65
+#: pro/modules/class-stakko-pro-pricing.php:197
+#: pro/modules/class-stakko-pro-pricing.php:337
+#: pro/modules/class-stakko-pro-separate-items.php:845
+#: pro/modules/class-stakko-pro-separate-items.php:865
+msgid "Extra units"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:143
+msgid "Price override"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:149
+msgid "By default, hide the prices of the single products when the group has a set price."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:152
+msgid "This is the global default. Each bundle group can override it."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:205
+msgid "Fixed discount"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:205
+msgid "Apply a fixed discount to the calculated total of the products."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:206
+msgid "Percentage discount (%)"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:206
+msgid "Apply a percentage discount to the calculated total of the products."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:215
+msgid "Label below the price"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:217
+msgid "Custom text shown below the total price (for example discount details or promo codes)."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:310
+msgid "Included in the bundle"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-pricing.php:346
+msgid "each"
+msgstr ""
+
+#. translators: %s: product name.
+#: pro/modules/class-stakko-pro-quantity.php:77
+#, php-format
+msgid "Wrong quantity for \"%s\"."
+msgstr ""
+
+#. translators: 1: product name, 2: minimum quantity.
+#: pro/modules/class-stakko-pro-quantity.php:110
+#: pro/assets/frontend-pro.js:87
+#, php-format,js-format
+msgid "The minimum quantity for \"%1$s\" is %2$d."
+msgstr ""
+
+#. translators: 1: product name, 2: quantity step.
+#: pro/modules/class-stakko-pro-quantity.php:115
+#, php-format
+msgid "The quantity for \"%1$s\" must be a multiple of %2$d."
+msgstr ""
+
+#. translators: 1: total number of items required, 2: number of items still missing.
+#: pro/modules/class-stakko-pro-quantity.php:130
+#, php-format
+msgid "Select %1$d items in total: %2$d missing."
+msgid_plural "Select %1$d items in total: %2$d missing."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: total number of items required, 2: number of items over the total.
+#: pro/modules/class-stakko-pro-quantity.php:135
+#, php-format
+msgid "Select %1$d items in total: you have %2$d too many."
+msgid_plural "Select %1$d items in total: you have %2$d too many."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: minimum number of items, 2: number of items selected.
+#: pro/modules/class-stakko-pro-quantity.php:143
+#, php-format
+msgid "Select at least %1$d item (now %2$d)."
+msgid_plural "Select at least %1$d items (now %2$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: maximum number of items, 2: number of items selected.
+#: pro/modules/class-stakko-pro-quantity.php:147
+#, php-format
+msgid "You can select up to %1$d item (now %2$d)."
+msgid_plural "You can select up to %1$d items (now %2$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: exact number of items to choose.
+#: pro/modules/class-stakko-pro-quantity.php:178
+#, php-format
+msgid "Choose exactly %d product"
+msgid_plural "Choose exactly %d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro/modules/class-stakko-pro-quantity.php:226
+#: templates/single-product/add-to-cart/stakko-bundle.php:259
+msgid "Choose an option"
+msgstr ""
+
+#. translators: %s: product name.
+#: pro/modules/class-stakko-pro-separate-items.php:163
+#, php-format
+msgid "\"%s\" could not be added to the cart."
+msgstr ""
+
+#. translators: %s: bundle product name.
+#: pro/modules/class-stakko-pro-separate-items.php:640
+#: assets/frontend-blocks-cart.js:137
+#, php-format,js-format
+msgid "Bundle: %s"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:644
+#: assets/frontend-blocks-cart.js:155
+msgid "Remove bundle"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:659
+#: assets/frontend-blocks-cart.js:223
+#: assets/frontend.js:96
+msgid "Remove the whole bundle from the cart?"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:664
+#: assets/frontend-blocks-cart.js:258
+#: assets/frontend.js:105
+msgid "Removing this item will remove the whole bundle from the cart. Do you want to continue?"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:699
+msgid "The quantities of the products in a bundle cannot be changed from the cart: use \"Edit bundle\"."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:804
+msgid "Cart ID of the bundle this item belongs to."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:805
+msgid "Position of the item in the bundle: start, middle, end or single."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:806
+msgid "Alternating colour of the bundle (1 or 2)."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:807
+msgid "Name of the bundle product."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:808
+msgid "Link to edit the bundle."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:880
+msgid "Cart mode"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:880
+msgid "Add the chosen products to the cart as separate items"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:881
+msgid "Bundle shipping"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:881
+msgid "With separate cart items, calculate shipping with the weight, dimensions and class of the bundle (\"Shipping\" tab) instead of those of the single products. Requires a weight or shipping class set on the bundle."
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:882
+msgid "Coupons on the whole bundle"
+msgstr ""
+
+#: pro/modules/class-stakko-pro-separate-items.php:882
+msgid "With separate cart items, apply coupons to every product of the bundle, including those outside the categories or products the coupon is restricted to."
+msgstr ""
+
+#. translators: %s: name of the required plugin (WooCommerce).
+#: stakko-bundle.php:101
+#, php-format
+msgid "This plugin requires %s."
+msgstr ""
+
+#: stakko-bundle.php:112
+msgid "Activate"
+msgstr ""
+
+#: templates/single-product/add-to-cart/stakko-bundle.php:77
+msgid "Close"
+msgstr ""
+
+#: templates/single-product/add-to-cart/stakko-bundle.php:118
+msgid "Selection required"
+msgstr ""
+
+#: templates/single-product/add-to-cart/stakko-bundle.php:163
+msgid "out of stock"
+msgstr ""
+
+#: templates/single-product/add-to-cart/stakko-bundle.php:199
+msgid "Previous image"
+msgstr ""
+
+#: templates/single-product/add-to-cart/stakko-bundle.php:200
+msgid "Next image"
+msgstr ""
+
+#: templates/single-product/add-to-cart/stakko-bundle.php:224
+msgid "Currently unavailable"
+msgstr ""
+
+#: templates/single-product/add-to-cart/stakko-bundle.php:233
+msgid "Read full description"
+msgstr ""
+
+#: templates/single-product/add-to-cart/stakko-bundle.php:274
+msgid "Bundle summary"
+msgstr ""
+
+#: templates/single-product/add-to-cart/stakko-bundle.php:276
+#: templates/single-product/add-to-cart/stakko-bundle.php:293
+msgid "Total:"
+msgstr ""
+
+#: assets/bundle-editor.js:120
+msgid "ID:"
+msgstr ""
+
+#: assets/bundle-editor.js:130
+msgid "Search for and select products above."
+msgstr ""
+
+#: assets/bundle-editor.js:190
+msgid "The results could not be loaded."
+msgstr ""
+
+#: assets/bundle-editor.js:191
+msgid "Searching…"
+msgstr ""
+
+#: assets/bundle-editor.js:192
+msgid "No products found."
+msgstr ""
+
+#: assets/bundle-editor.js:250
+msgid "Min qty"
+msgstr ""
+
+#: assets/bundle-editor.js:251
+msgid "Max qty"
+msgstr ""
+
+#: assets/bundle-editor.js:260
+#: assets/bundle-editor.js:363
+msgid "New group"
+msgstr ""
+
+#: assets/bundle-editor.js:262
+msgid "Group title"
+msgstr ""
+
+#: assets/bundle-editor.js:266
+msgid "Search and add products"
+msgstr ""
+
+#: assets/bundle-editor.js:267
+msgid "Type here to search…"
+msgstr ""
+
+#: assets/bundle-editor.js:272
+msgid "General rules"
+msgstr ""
+
+#: assets/bundle-editor.js:274
+#: pro/assets/admin-modern.js:23
+msgid "Required"
+msgstr ""
+
+#: assets/bundle-editor.js:275
+msgid "Mode:"
+msgstr ""
+
+#: assets/bundle-editor.js:346
+msgid "Remove this group?"
+msgstr ""
+
+#: assets/frontend.js:11
+msgid "None of the products in this group is currently available."
+msgstr ""
+
+#: assets/frontend.js:156
+msgid "Processing…"
+msgstr ""
+
+#: assets/frontend.js:176
+msgid "A critical error occurred. Please try again."
+msgstr ""
+
+#: assets/frontend.js:206
+msgid "Choose the options for the selected product."
+msgstr ""
+
+#: assets/frontend.js:214
+msgid "Choose a product."
+msgstr ""
+
+#. translators: 1: minimum number of products, 2: number of products chosen so far.
+#: assets/frontend.js:226
+#, js-format
+msgid "Choose at least %1$d product (you have chosen %2$d)."
+msgid_plural "Choose at least %1$d products (you have chosen %2$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: maximum number of products, 2: number of products chosen so far.
+#: assets/frontend.js:234
+#, js-format
+msgid "You can choose at most %1$d product (you have chosen %2$d)."
+msgid_plural "You can choose at most %1$d products (you have chosen %2$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/frontend.js:251
+msgid "Complete this group."
+msgstr ""
+
+#. translators: %d: group position in the bundle (1, 2, 3…).
+#: assets/frontend.js:273
+#, js-format
+msgid "Group %d"
+msgstr ""
+
+#: assets/frontend.js:315
+msgid "To continue, complete:"
+msgstr ""
+
+#: assets/frontend.js:622
+#: assets/frontend.js:623
+msgid "Update bundle"
+msgstr ""
+
+#: pro/assets/admin-modern.js:25
+#: pro/assets/bundle-editor-pro.js:100
+msgid "Optional"
+msgstr ""
+
+#: pro/assets/admin-modern.js:40
+#: pro/assets/bundle-editor-pro.js:25
+msgid "Multiple qty"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:24
+msgid "Fixed qty"
+msgstr ""
+
+#. translators: %d: number of grid columns.
+#: pro/assets/bundle-editor-pro.js:93
+#, js-format
+msgid "%d column"
+msgid_plural "%d columns"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pro/assets/bundle-editor-pro.js:98
+msgid "Exact total"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:100
+msgid "Group price override (€)"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:102
+msgid "Only applies when the bundle Product view is set to Grid"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:102
+msgid "Columns (grid view)"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:104
+msgid "Same as the bundle"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:105
+msgid "Automatic (based on products)"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:113
+msgid "Show item prices"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:115
+msgid "Default (use global settings)"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:116
+msgid "Always show"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:117
+msgid "Always hide"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:127
+#: pro/assets/bundle-editor-pro.js:215
+msgid "Label:"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:128
+#: pro/assets/bundle-editor-pro.js:215
+msgid "Required?"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:128
+#: pro/assets/bundle-editor-pro.js:215
+msgid "No"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:128
+#: pro/assets/bundle-editor-pro.js:215
+msgid "Yes"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:143
+msgid "Personalization"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:144
+msgid "Enable"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:147
+msgid "+ Text field"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:173
+msgid "Min:"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:173
+msgid "Minimum quantity the customer can select"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:174
+msgid "Step:"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:174
+msgid "Increments (e.g. 1, 10, 50)"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:176
+msgid "Fixed qty:"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:176
+msgid "Fixed quantity (multiplier) when selected"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:178
+msgid "Price:"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:180
+msgid "Extra €/unit:"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:180
+msgid "e.g. 4"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:180
+msgid "If set, shows the customer a \"+ N\" field for extra units (e.g. beyond the 15th device) at the given unit cost"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:183
+msgid "Extra label:"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:183
+msgid "e.g. Beyond the 15th device"
+msgstr ""
+
+#: pro/assets/bundle-editor-pro.js:183
+msgid "Text shown next to the +N field on the frontend and in the cart"
+msgstr ""
+
+#. translators: 1: special price amount (the € sign follows it), 2: original formatted price.
+#: pro/assets/frontend-modern.js:199
+#, js-format
+msgid "Special price: %1$s € (instead of %2$s)"
+msgstr ""
+
+#: pro/assets/frontend-modern.js:215
+msgid "Adding…"
+msgstr ""
+
+#: pro/assets/frontend-pro.js:40
+msgid "Fill in the required personalization fields."
+msgstr ""
+
+#. translators: 1: product name, 2: quantity step.
+#: pro/assets/frontend-pro.js:94
+#, js-format
+msgid "The quantity of \"%1$s\" must be a multiple of %2$d."
+msgstr ""
+
+#. translators: 1: total number of items required, 2: number of items still missing.
+#: pro/assets/frontend-pro.js:111
+#, js-format
+msgid "Select %1$d items in total: %2$d more is needed."
+msgid_plural "Select %1$d items in total: %2$d more are needed."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: total number of items required, 2: number of items over the total.
+#: pro/assets/frontend-pro.js:120
+#, js-format
+msgid "Select %1$d items in total: you have %2$d item too many."
+msgid_plural "Select %1$d items in total: you have %2$d items too many."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: minimum number of items, 2: number of items currently selected.
+#: pro/assets/frontend-pro.js:130
+#, js-format
+msgid "Select at least %1$d item (currently %2$d)."
+msgid_plural "Select at least %1$d items (currently %2$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: maximum number of items, 2: number of items currently selected.
+#: pro/assets/frontend-pro.js:138
+#, js-format
+msgid "You can select at most %1$d item (currently %2$d)."
+msgid_plural "You can select at most %1$d items (currently %2$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: item number within the selected quantity (1, 2, 3…).
+#: pro/assets/frontend-pro.js:275
+#, js-format
+msgid "Item %d"
+msgstr ""
